@@ -1,0 +1,2 @@
+BackupPath=/workspace/scratch/84e8e6a52873/work/sqlstate_final/backup/Zewail_Nexus.bak
+SQL file completed successfully: 06_Database_Backup.sql

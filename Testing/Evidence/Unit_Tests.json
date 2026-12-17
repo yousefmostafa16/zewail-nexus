@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Draft may open",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Closed recruitment may reopen",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "In-progress project may complete",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Terminal project cannot reopen",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Open project cannot jump directly to Completed",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Capacity must cover occupancy",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Valid capacity is accepted",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Password length is validated",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Skill values are trimmed and deduplicated",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Empty profile set is permitted",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Overlong skill values are rejected",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Non-HTTP artifact schemes are rejected",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "HTTPS artifact URLs are accepted",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Default timestamps are rejected",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Terminal projects reject mutable research work",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Integer parameters retain integer type",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Null parameters become SQL NULL",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "SQL-injection text stays a bound parameter value",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "CGPA DTO rejects out-of-domain values",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  },
+  {
+    "name": "Password hashes are salted and verifiable",
+    "status": "PASS",
+    "mode": "Executed C# test"
+  }
+]

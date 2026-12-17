@@ -1,0 +1,7 @@
+{
+  "mode": "Static comparison against all extracted approved schema dictionary rows",
+  "approvedColumnCount": 101,
+  "implementedColumnCount": 101,
+  "matches": 101,
+  "differences": []
+}

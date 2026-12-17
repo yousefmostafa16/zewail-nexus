@@ -1,0 +1,19 @@
+TableCount=17; ColumnCount=101
+TableName=UserAccount; ActualRows=80
+TableName=Department; ActualRows=6
+TableName=ResearchArea; ActualRows=8
+TableName=StudentProfile; ActualRows=40
+TableName=ProfessorProfile; ActualRows=40
+TableName=StudentSkill; ActualRows=120
+TableName=StudentResearchInterest; ActualRows=80
+TableName=ResearchProject; ActualRows=40
+TableName=ProjectArea; ActualRows=80
+TableName=ProjectRequirement; ActualRows=120
+TableName=ResearchApplication; ActualRows=120
+TableName=ResearchTeam; ActualRows=40
+TableName=TeamMembership; ActualRows=40
+TableName=Milestone; ActualRows=40
+TableName=Task; ActualRows=80
+TableName=TaskSubmission; ActualRows=50
+TableName=ProjectEvaluation; ActualRows=40
+SQL file completed successfully: audit_seed.sql

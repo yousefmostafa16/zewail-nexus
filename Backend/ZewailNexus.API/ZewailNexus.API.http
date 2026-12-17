@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:5080
+# Sign in through Postman or the API testing guide for authenticated calls.
+# Do not store private passwords in this file.
+
+GET {{baseUrl}}/api/health
+Accept: application/json
+
+### Actual generated API contract (Development only)
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json

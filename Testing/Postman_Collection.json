@@ -1,0 +1,1694 @@
+{
+  "info": {
+    "name": "Zewail Nexus Phase 4 - SQL Server API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "51 actual API operations. Fill private password variables locally, sign in for the required role and set returned IDs. Uses the normal Postman cookie jar. No credentials are embedded."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5080"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "newEmail",
+      "value": "demo-student@example.edu"
+    },
+    {
+      "key": "newPassword",
+      "value": ""
+    },
+    {
+      "key": "newAdminEmail",
+      "value": "demo-admin@example.edu"
+    },
+    {
+      "key": "facultyEmail",
+      "value": "demo-professor@example.edu"
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    },
+    {
+      "key": "projectId",
+      "value": "1"
+    },
+    {
+      "key": "applicationId",
+      "value": "1"
+    },
+    {
+      "key": "teamId",
+      "value": "1"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "membershipId",
+      "value": "1"
+    },
+    {
+      "key": "milestoneId",
+      "value": "1"
+    },
+    {
+      "key": "taskId",
+      "value": "1"
+    },
+    {
+      "key": "submissionId",
+      "value": "1"
+    },
+    {
+      "key": "requirementId",
+      "value": "1"
+    },
+    {
+      "key": "departmentId",
+      "value": "1"
+    },
+    {
+      "key": "areaId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "GET /api/me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/me",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Synthetic Demo Student\",\n  \"degreeProgram\": \"Data Science and AI Engineering\",\n  \"departmentId\": 1,\n  \"studyLevel\": 2,\n  \"cgpa\": 3.4,\n  \"skills\": [\n    \"Python\",\n    \"SQL\"\n  ],\n  \"researchInterests\": [\n    \"Robotics\"\n  ],\n  \"biography\": \"Synthetic academic demonstration account.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/admin/users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users?Page=1&PageSize=40",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "role",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "Page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "PageSize",
+                  "value": "40",
+                  "disabled": false
+                },
+                {
+                  "key": "Offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/admin/users/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Verified Demo Professor\",\n  \"email\": \"{{facultyEmail}}\",\n  \"role\": \"Professor\",\n  \"accountStatus\": \"Active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/admin/administrators",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/administrators",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "administrators"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Additional Demo Administrator\",\n  \"email\": \"{{newAdminEmail}}\",\n  \"password\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "GET /api/applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/applications?Page=1&PageSize=40",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications"
+              ],
+              "query": [
+                {
+                  "key": "projectId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "Page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "PageSize",
+                  "value": "40",
+                  "disabled": false
+                },
+                {
+                  "key": "Offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/projects/{id}/applications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/applications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "applications"
+              ]
+            },
+            "description": "Authorized role: Student. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivation\": \"I can contribute SQL and Python analysis.\",\n  \"supportingDocumentUri\": \"https://example.org/synthetic/cv\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/applications/{id}/withdraw",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/{{applicationId}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{{applicationId}}",
+                "withdraw"
+              ]
+            },
+            "description": "Authorized role: Student. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/applications/{id}/decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/applications/{{applicationId}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "{{applicationId}}",
+                "decision"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Accepted\",\n  \"decisionNote\": \"Academic eligibility reviewed and confirmed.\",\n  \"teamId\": {{teamId}},\n  \"eligibilityConfirmed\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /api/auth/register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Authorized role: Anonymous. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{newEmail}}\",\n  \"displayName\": \"Synthetic Demo Student\",\n  \"password\": \"{{newPassword}}\",\n  \"role\": \"Student\",\n  \"number\": \"SYN-DEMO-001\",\n  \"departmentId\": 1,\n  \"degreeProgram\": \"Data Science and AI Engineering\",\n  \"studyLevel\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Authorized role: Anonymous. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/auth/password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "password"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{password}}\",\n  \"newPassword\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "item": [
+        {
+          "name": "GET /api/catalog/departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "departments"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/catalog/departments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "departments"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Synthetic Demo Research Area\",\n  \"code\": \"DEMO\",\n  \"description\": \"Unused catalog example; create before updating or deleting.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/catalog/areas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/areas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "areas"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/catalog/areas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/areas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "areas"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Synthetic Demo Research Area\",\n  \"code\": \"DEMO\",\n  \"description\": \"Unused catalog example; create before updating or deleting.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/catalog/departments/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/departments/{{departmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "departments",
+                "{{departmentId}}"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Synthetic Demo Research Area\",\n  \"code\": \"DEMO\",\n  \"description\": \"Unused catalog example; create before updating or deleting.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/catalog/departments/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/departments/{{departmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "departments",
+                "{{departmentId}}"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/catalog/areas/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/areas/{{areaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "areas",
+                "{{areaId}}"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Synthetic Demo Research Area\",\n  \"code\": \"DEMO\",\n  \"description\": \"Unused catalog example; create before updating or deleting.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/catalog/areas/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/areas/{{areaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "areas",
+                "{{areaId}}"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Collaboration",
+      "item": [
+        {
+          "name": "POST /api/projects/{id}/teams",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "teams"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamName\": \"Water Quality Research Team\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/teams/{id}/archive",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/{{teamId}}/archive",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "{{teamId}}",
+                "archive"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/teams/{id}/memberships",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/{{teamId}}/memberships",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "{{teamId}}",
+                "memberships"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"membershipRole\": \"Member\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/memberships/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/memberships/{{membershipId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "memberships",
+                "{{membershipId}}"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/projects/{id}/milestones",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/milestones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "milestones"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Literature Review\",\n  \"description\": \"Summarize sensor calibration research.\",\n  \"dueAt\": \"2027-02-15T18:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/milestones/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones",
+                "{{milestoneId}}"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Literature Review\",\n  \"description\": \"Summarize sensor calibration research.\",\n  \"dueAt\": \"2027-02-15T18:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/milestones/{id}/complete",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones",
+                "{{milestoneId}}",
+                "complete"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Authorized role: Anonymous. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/health/database",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health/database",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health",
+                "database"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "GET /api/projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects?Page=1&PageSize=40",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects"
+              ],
+              "query": [
+                {
+                  "key": "Search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "Criteria",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "DepartmentId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "AreaId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "Status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "Page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "PageSize",
+                  "value": "40",
+                  "disabled": false
+                },
+                {
+                  "key": "Offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/projects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Low-Cost Nile Water Quality Research\",\n  \"description\": \"Evaluate affordable sensor calibration and reproducible analysis for Egyptian waterways.\",\n  \"departmentId\": 1,\n  \"positionCapacity\": 4,\n  \"applicationDeadline\": \"2027-01-30T20:00:00Z\",\n  \"startDate\": \"2027-02-01\",\n  \"endDate\": \"2027-05-31\",\n  \"areaIds\": [\n    1,\n    2\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/projects/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/projects/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Low-Cost Nile Water Quality Research\",\n  \"description\": \"Evaluate affordable sensor calibration and reproducible analysis for Egyptian waterways.\",\n  \"departmentId\": 1,\n  \"positionCapacity\": 4,\n  \"applicationDeadline\": \"2027-01-30T20:00:00Z\",\n  \"startDate\": \"2027-02-01\",\n  \"endDate\": \"2027-05-31\",\n  \"areaIds\": [\n    1,\n    2\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/projects/{id}/status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "status"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Open\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/projects/{id}/requirements",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/requirements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "requirements"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requirementType\": \"Skill\",\n  \"criterionText\": \"Python data analysis\",\n  \"isMandatory\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/projects/{id}/requirements/{requirementId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/requirements/{{requirementId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "requirements",
+                "{{requirementId}}"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requirementType\": \"Skill\",\n  \"criterionText\": \"Python data analysis\",\n  \"isMandatory\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/projects/{id}/requirements/{requirementId}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/requirements/{{requirementId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "requirements",
+                "{{requirementId}}"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/projects/{id}/workspace",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/workspace",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "workspace"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "GET /api/reports/summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "summary"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/reports/projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "projects"
+              ]
+            },
+            "description": "Authorized role: Professor / Administrator. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/reports/evaluations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/evaluations?minimumEvaluations=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "evaluations"
+              ],
+              "query": [
+                {
+                  "key": "minimumEvaluations",
+                  "value": "1",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Authorized role: Professor / Administrator. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/admin/projects/{id}/visibility",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/projects/{{projectId}}/visibility",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "projects",
+                "{{projectId}}",
+                "visibility"
+              ]
+            },
+            "description": "Authorized role: Administrator. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visibility\": \"Visible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "GET /api/tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks?Page=1&PageSize=40",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "projectId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "Page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "PageSize",
+                  "value": "40",
+                  "disabled": false
+                },
+                {
+                  "key": "Offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/tasks/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/tasks/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Prepare Dataset Review\",\n  \"description\": \"Submit a reproducible review document.\",\n  \"teamId\": {{teamId}},\n  \"membershipId\": {{membershipId}},\n  \"milestoneId\": {{milestoneId}},\n  \"dueAt\": \"2027-02-14T18:00:00Z\",\n  \"priority\": \"Normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/projects/{id}/tasks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "tasks"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Prepare Dataset Review\",\n  \"description\": \"Submit a reproducible review document.\",\n  \"teamId\": {{teamId}},\n  \"membershipId\": {{membershipId}},\n  \"milestoneId\": {{milestoneId}},\n  \"dueAt\": \"2027-02-14T18:00:00Z\",\n  \"priority\": \"Normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/tasks/{id}/status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}",
+                "status"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 204. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"InProgress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/tasks/{id}/submissions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}/submissions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}",
+                "submissions"
+              ]
+            },
+            "description": "Authorized role: Authenticated, scoped by ownership. Expected successful response: HTTP 200. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/tasks/{id}/submissions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}/submissions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}",
+                "submissions"
+              ]
+            },
+            "description": "Authorized role: Student. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contentUri\": \"https://example.org/synthetic/revision-1\",\n  \"submissionNote\": \"First immutable version.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/submissions/{id}/evaluation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/submissions/{{submissionId}}/evaluation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "submissions",
+                "{{submissionId}}",
+                "evaluation"
+              ]
+            },
+            "description": "Authorized role: Professor. Expected successful response: HTTP 201. Cookie handling must remain enabled. Resource IDs must belong to the signed-in account/project. Requests are individual examples; this collection is not an ordered destructive runner.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"feedback\": \"Clear methods; expand the limitations discussion.\",\n  \"outcome\": \"RevisionRequested\",\n  \"score\": 85.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

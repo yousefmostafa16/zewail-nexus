@@ -1,0 +1,432 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "observedResponses": [
+      200,
+      401
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/me",
+    "observedResponses": [
+      204,
+      400
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/users",
+    "observedResponses": [
+      200,
+      403
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/{id}",
+    "observedResponses": [
+      204,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/administrators",
+    "observedResponses": [
+      201
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/applications",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/applications",
+    "observedResponses": [
+      201,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/{id}/withdraw",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/{id}/decision",
+    "observedResponses": [
+      204,
+      400,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "observedResponses": [
+      201
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "observedResponses": [
+      200,
+      401,
+      403
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/password",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalog/departments",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/catalog/departments",
+    "observedResponses": [
+      201
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalog/areas",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/catalog/areas",
+    "observedResponses": [
+      201
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/catalog/departments/{id}",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/departments/{id}",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/catalog/areas/{id}",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/areas/{id}",
+    "observedResponses": [
+      204,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/teams",
+    "observedResponses": [
+      201
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/teams/{id}/archive",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/teams/{id}/memberships",
+    "observedResponses": [
+      201,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/memberships/{id}",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/milestones",
+    "observedResponses": [
+      201
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/milestones/{id}",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/milestones/{id}/complete",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/health",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/health/database",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects",
+    "observedResponses": [
+      200,
+      401
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects",
+    "observedResponses": [
+      201,
+      400,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/{id}",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/projects/{id}",
+    "observedResponses": [
+      204,
+      403
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/status",
+    "observedResponses": [
+      204,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/requirements",
+    "observedResponses": [
+      201
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/projects/{id}/requirements/{requirementId}",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/projects/{id}/requirements/{requirementId}",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/{id}/workspace",
+    "observedResponses": [
+      200,
+      403
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/summary",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/projects",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/evaluations",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/projects/{id}/visibility",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks/{id}",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tasks/{id}",
+    "observedResponses": [
+      204,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/tasks",
+    "observedResponses": [
+      201
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/{id}/status",
+    "observedResponses": [
+      204
+    ],
+    "covered": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks/{id}/submissions",
+    "observedResponses": [
+      200
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/{id}/submissions",
+    "observedResponses": [
+      201,
+      400,
+      409
+    ],
+    "covered": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/{id}/evaluation",
+    "observedResponses": [
+      201,
+      400,
+      409
+    ],
+    "covered": true
+  }
+]

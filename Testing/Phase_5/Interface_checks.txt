@@ -1,0 +1,17 @@
+PASS password visibility and active SVG motion
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on login
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on registration
+PASS final counter values and bar count match /api/reports/summary {'Projects': 45, 'Students': 50, 'Professors': 43, 'Applications': 128, 'CurrentStudentParticipants': 22}
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on overview
+PASS navigation collapse, expand and account dropdown
+PASS reduced motion renders final values without CSS animation
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on projects
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on applications
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on tasks
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on users
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on catalog
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on reports
+PASS viewport widths 320, 390, 768, 820, 1024, 1366 on profile
+PASS missing page recovery and modal Escape
+PASS branded skeleton clears after real response
+PASS no unexpected console warnings or errors

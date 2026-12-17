@@ -1,0 +1,17 @@
+{
+  "id": "ERR001",
+  "feature": "SQL Server unavailable returns a sanitized HTTP response",
+  "expected": "HTTP 503, generic problem details without server or credentials",
+  "actual": {
+    "status": 503,
+    "body": {
+      "title": "Database unavailable",
+      "status": 503,
+      "detail": "The database operation could not be completed. Check database availability and configuration.",
+      "instance": "/api/auth/login",
+      "traceId": "0HNQKCIS98VEA:00000001"
+    }
+  },
+  "status": "PASS",
+  "execution": "Actual HTTP against the API with an unreachable SQL Server port."
+}

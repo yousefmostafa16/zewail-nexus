@@ -1,0 +1,12 @@
+TestID=DB001; TestedFeature=PK uniqueness; Result=PASS - expected constraint rejection and rollback
+TestID=DB002; TestedFeature=Email uniqueness; Result=PASS - expected constraint rejection and rollback
+TestID=DB003; TestedFeature=Foreign key integrity; Result=PASS - expected constraint rejection and rollback
+TestID=DB004; TestedFeature=CGPA CHECK domain; Result=PASS - expected constraint rejection and rollback
+TestID=DB005; TestedFeature=Account status domain; Result=PASS - expected constraint rejection and rollback
+TestID=DB006; TestedFeature=Profile role guard; Result=PASS - expected constraint rejection and rollback
+TestID=DB007; TestedFeature=Same-team composite reference; Result=PASS - expected constraint rejection and rollback
+TestID=DB008; TestedFeature=Application pair uniqueness; Result=PASS - expected constraint rejection and rollback
+TestID=DB009; TestedFeature=Positive revision number; Result=PASS - expected constraint rejection and rollback
+TestID=DB010; TestedFeature=One evaluation per version; Result=PASS - expected constraint rejection and rollback
+TestID=DB011; TestedFeature=Failed transaction leaves no team; Result=PASS - expected constraint rejection and rollback
+SQL file completed successfully: Database_Constraint_Tests.sql

@@ -1,0 +1,1168 @@
+{
+  "tests": [
+    {
+      "test": "Required login fields block an empty request",
+      "status": "PASS"
+    },
+    {
+      "test": "Student and professor register; inactive professor sign-in is denied",
+      "status": "PASS"
+    },
+    {
+      "test": "Administrator activates professor and refreshes account directory",
+      "status": "PASS"
+    },
+    {
+      "test": "Professor creates and publishes a classified project with an eligibility criterion and team",
+      "status": "PASS"
+    },
+    {
+      "test": "Student finds opportunity and submits application",
+      "status": "PASS"
+    },
+    {
+      "test": "Acceptance atomically creates student membership visible to the student",
+      "status": "PASS"
+    },
+    {
+      "test": "Professor creates milestone and assigns its task to the accepted student",
+      "status": "PASS"
+    },
+    {
+      "test": "Student submits two immutable task versions",
+      "status": "PASS"
+    },
+    {
+      "test": "Professor evaluates revision 2; student reloads persisted feedback",
+      "status": "PASS"
+    },
+    {
+      "test": "Administrator reads resulting project participation and evaluation aggregates",
+      "status": "PASS"
+    },
+    {
+      "test": "Academic profile, skill list and research interests are persisted through the editor",
+      "status": "PASS"
+    },
+    {
+      "test": "Admin creates, edits and deletes an unused catalog entry",
+      "status": "PASS"
+    },
+    {
+      "test": "Administrator moderates visibility and professor updates the project brief",
+      "status": "PASS"
+    },
+    {
+      "test": "Admin creates a second administrator and assigns a compatible academic role",
+      "status": "PASS"
+    },
+    {
+      "test": "Professor reads own project progress and evaluation report",
+      "status": "PASS"
+    },
+    {
+      "test": "Pending application withdrawal, password rotation, fresh login and explicit logout",
+      "status": "PASS"
+    },
+    {
+      "test": "Student role route and API reject admin access; unmarked browser write rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "Mobile navigation and application table at 390 pixels",
+      "status": "PASS"
+    },
+    {
+      "test": "Tablet profile layout at 820 pixels",
+      "status": "PASS"
+    },
+    {
+      "test": "Expired session returns to sign-in",
+      "status": "PASS"
+    },
+    {
+      "test": "No unhandled JavaScript or unexpected console errors",
+      "status": "PASS"
+    }
+  ],
+  "failure": null,
+  "projectId": "46",
+  "consoleErrors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "auth/register",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "auth/register",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "admin/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "admin/users",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "admin/users/91",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "admin/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects/46/requirements",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects/46/status",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects/46/teams",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects/46/applications",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "applications/129/decision",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects/46/milestones",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects/46/tasks",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83/submissions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "tasks/83/submissions",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83/submissions",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "tasks/83/submissions",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83/submissions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83/submissions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "submissions/57/evaluation",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83/submissions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46/workspace",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "tasks/83/submissions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/evaluations",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "me",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "projects/46",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "catalog/areas",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "catalog/areas/11",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "catalog/areas/11",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "admin/projects/46/visibility",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "admin/projects/46/visibility",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects/46/status",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "admin/users",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "admin/administrators",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "admin/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "admin/users",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "admin/users/93",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "admin/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/evaluations",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "auth/register",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "projects/46/applications",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/areas",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects/46",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "applications/130/withdraw",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "auth/password",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "auth/logout",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "reports/summary",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "applications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "catalog/departments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "me",
+      "status": 401
+    }
+  ]
+}

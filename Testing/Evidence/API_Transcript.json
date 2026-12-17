@@ -1,0 +1,4000 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/health",
+    "status": 200,
+    "response": {
+      "status": "Running",
+      "databaseConnected": "Use the authenticated database health endpoint to verify."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects",
+    "status": 401,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/openapi/v1.json",
+    "status": 200,
+    "response": {
+      "openapi": "3.1.1",
+      "info": {
+        "title": "ZewailNexus.API | v1",
+        "version": "1.0.0"
+      },
+      "servers": [
+        {
+          "url": "http://127.0.0.1:5080/"
+        }
+      ],
+      "paths": {
+        "/api/me": {
+          "get": {
+            "tags": [
+              "Accounts"
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "put": {
+            "tags": [
+              "Accounts"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProfileRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProfileRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProfileRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/admin/users": {
+          "get": {
+            "tags": [
+              "Accounts"
+            ],
+            "parameters": [
+              {
+                "name": "search",
+                "in": "query",
+                "schema": {
+                  "maxLength": 180,
+                  "minLength": 0,
+                  "type": "string"
+                }
+              },
+              {
+                "name": "role",
+                "in": "query",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "name": "status",
+                "in": "query",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "name": "Page",
+                "in": "query",
+                "schema": {
+                  "maximum": 100000,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "PageSize",
+                "in": "query",
+                "schema": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "Offset",
+                "in": "query",
+                "schema": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/admin/users/{id}": {
+          "put": {
+            "tags": [
+              "Accounts"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AdminUserRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AdminUserRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AdminUserRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/admin/administrators": {
+          "post": {
+            "tags": [
+              "Accounts"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AdministratorRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AdministratorRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AdministratorRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/applications": {
+          "get": {
+            "tags": [
+              "Applications"
+            ],
+            "parameters": [
+              {
+                "name": "projectId",
+                "in": "query",
+                "schema": {
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "status",
+                "in": "query",
+                "schema": {
+                  "pattern": "^(Pending|Accepted|Rejected|Withdrawn)$",
+                  "type": "string"
+                }
+              },
+              {
+                "name": "Page",
+                "in": "query",
+                "schema": {
+                  "maximum": 100000,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "PageSize",
+                "in": "query",
+                "schema": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "Offset",
+                "in": "query",
+                "schema": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}/applications": {
+          "post": {
+            "tags": [
+              "Applications"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ApplyRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ApplyRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ApplyRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/applications/{id}/withdraw": {
+          "post": {
+            "tags": [
+              "Applications"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/applications/{id}/decision": {
+          "post": {
+            "tags": [
+              "Applications"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/DecisionRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/DecisionRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/DecisionRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/auth/register": {
+          "post": {
+            "tags": [
+              "Auth"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RegisterRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RegisterRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RegisterRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/auth/login": {
+          "post": {
+            "tags": [
+              "Auth"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LoginRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LoginRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LoginRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/auth/logout": {
+          "post": {
+            "tags": [
+              "Auth"
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/auth/password": {
+          "post": {
+            "tags": [
+              "Auth"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ChangePasswordRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ChangePasswordRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ChangePasswordRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/catalog/departments": {
+          "get": {
+            "tags": [
+              "Catalog"
+            ],
+            "parameters": [
+              {
+                "name": "search",
+                "in": "query",
+                "schema": {
+                  "maxLength": 160,
+                  "minLength": 0,
+                  "type": "string"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "post": {
+            "tags": [
+              "Catalog"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/catalog/areas": {
+          "get": {
+            "tags": [
+              "Catalog"
+            ],
+            "parameters": [
+              {
+                "name": "search",
+                "in": "query",
+                "schema": {
+                  "maxLength": 160,
+                  "minLength": 0,
+                  "type": "string"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "post": {
+            "tags": [
+              "Catalog"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/catalog/departments/{id}": {
+          "put": {
+            "tags": [
+              "Catalog"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "delete": {
+            "tags": [
+              "Catalog"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/catalog/areas/{id}": {
+          "put": {
+            "tags": [
+              "Catalog"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CatalogRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "delete": {
+            "tags": [
+              "Catalog"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}/teams": {
+          "post": {
+            "tags": [
+              "Collaboration"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TeamRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TeamRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TeamRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/teams/{id}/archive": {
+          "post": {
+            "tags": [
+              "Collaboration"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/teams/{id}/memberships": {
+          "post": {
+            "tags": [
+              "Collaboration"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MembershipRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MembershipRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MembershipRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/memberships/{id}": {
+          "delete": {
+            "tags": [
+              "Collaboration"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}/milestones": {
+          "post": {
+            "tags": [
+              "Collaboration"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MilestoneRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MilestoneRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MilestoneRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/milestones/{id}": {
+          "put": {
+            "tags": [
+              "Collaboration"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MilestoneRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MilestoneRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MilestoneRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/milestones/{id}/complete": {
+          "post": {
+            "tags": [
+              "Collaboration"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/health": {
+          "get": {
+            "tags": [
+              "Health"
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/health/database": {
+          "get": {
+            "tags": [
+              "Health"
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects": {
+          "get": {
+            "tags": [
+              "Projects"
+            ],
+            "parameters": [
+              {
+                "name": "Search",
+                "in": "query",
+                "schema": {
+                  "maxLength": 240,
+                  "minLength": 0,
+                  "type": "string"
+                }
+              },
+              {
+                "name": "Criteria",
+                "in": "query",
+                "schema": {
+                  "maxLength": 200,
+                  "minLength": 0,
+                  "type": "string"
+                }
+              },
+              {
+                "name": "DepartmentId",
+                "in": "query",
+                "schema": {
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "AreaId",
+                "in": "query",
+                "schema": {
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "Status",
+                "in": "query",
+                "schema": {
+                  "pattern": "^(Draft|Open|Closed|InProgress|Completed|Cancelled)$",
+                  "type": "string"
+                }
+              },
+              {
+                "name": "Page",
+                "in": "query",
+                "schema": {
+                  "maximum": 100000,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "PageSize",
+                "in": "query",
+                "schema": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "Offset",
+                "in": "query",
+                "schema": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "post": {
+            "tags": [
+              "Projects"
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}": {
+          "get": {
+            "tags": [
+              "Projects"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "put": {
+            "tags": [
+              "Projects"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}/status": {
+          "post": {
+            "tags": [
+              "Projects"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectStatusRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectStatusRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectStatusRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}/requirements": {
+          "post": {
+            "tags": [
+              "Projects"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RequirementRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RequirementRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RequirementRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}/requirements/{requirementId}": {
+          "put": {
+            "tags": [
+              "Projects"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "requirementId",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RequirementRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RequirementRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RequirementRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "delete": {
+            "tags": [
+              "Projects"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "requirementId",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}/workspace": {
+          "get": {
+            "tags": [
+              "Projects"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/reports/summary": {
+          "get": {
+            "tags": [
+              "Reports"
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/reports/projects": {
+          "get": {
+            "tags": [
+              "Reports"
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/reports/evaluations": {
+          "get": {
+            "tags": [
+              "Reports"
+            ],
+            "parameters": [
+              {
+                "name": "minimumEvaluations",
+                "in": "query",
+                "schema": {
+                  "maximum": 100000,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32",
+                  "default": 1
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/admin/projects/{id}/visibility": {
+          "put": {
+            "tags": [
+              "Reports"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VisibilityRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VisibilityRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VisibilityRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/tasks": {
+          "get": {
+            "tags": [
+              "Tasks"
+            ],
+            "parameters": [
+              {
+                "name": "projectId",
+                "in": "query",
+                "schema": {
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "Page",
+                "in": "query",
+                "schema": {
+                  "maximum": 100000,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "PageSize",
+                "in": "query",
+                "schema": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              },
+              {
+                "name": "Offset",
+                "in": "query",
+                "schema": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/tasks/{id}": {
+          "get": {
+            "tags": [
+              "Tasks"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "put": {
+            "tags": [
+              "Tasks"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/projects/{id}/tasks": {
+          "post": {
+            "tags": [
+              "Tasks"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/tasks/{id}/status": {
+          "post": {
+            "tags": [
+              "Tasks"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskStatusRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskStatusRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TaskStatusRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/tasks/{id}/submissions": {
+          "get": {
+            "tags": [
+              "Tasks"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          },
+          "post": {
+            "tags": [
+              "Tasks"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SubmissionRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SubmissionRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SubmissionRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        },
+        "/api/submissions/{id}/evaluation": {
+          "post": {
+            "tags": [
+              "Tasks"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "minimum": 1,
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EvaluationRequest"
+                  }
+                },
+                "text/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EvaluationRequest"
+                  }
+                },
+                "application/*+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EvaluationRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "OK"
+              }
+            }
+          }
+        }
+      },
+      "components": {
+        "schemas": {
+          "AdministratorRequest": {
+            "required": [
+              "displayName",
+              "email",
+              "password"
+            ],
+            "type": "object",
+            "properties": {
+              "displayName": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "password": {
+                "type": "string"
+              }
+            }
+          },
+          "AdminUserRequest": {
+            "required": [
+              "displayName",
+              "email",
+              "role",
+              "accountStatus"
+            ],
+            "type": "object",
+            "properties": {
+              "displayName": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "accountStatus": {
+                "type": "string"
+              },
+              "academicNumber": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "departmentId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "null",
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "degreeProgram": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            }
+          },
+          "ApplyRequest": {
+            "required": [
+              "motivation"
+            ],
+            "type": "object",
+            "properties": {
+              "motivation": {
+                "type": "string"
+              },
+              "supportingDocumentUri": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            }
+          },
+          "CatalogRequest": {
+            "required": [
+              "name"
+            ],
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "code": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "description": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            }
+          },
+          "ChangePasswordRequest": {
+            "required": [
+              "currentPassword",
+              "newPassword"
+            ],
+            "type": "object",
+            "properties": {
+              "currentPassword": {
+                "type": "string"
+              },
+              "newPassword": {
+                "type": "string"
+              }
+            }
+          },
+          "DecisionRequest": {
+            "required": [
+              "status",
+              "decisionNote"
+            ],
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "decisionNote": {
+                "type": "string"
+              },
+              "teamId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "null",
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "eligibilityConfirmed": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          },
+          "EvaluationRequest": {
+            "required": [
+              "feedback",
+              "outcome",
+              "score"
+            ],
+            "type": "object",
+            "properties": {
+              "feedback": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              },
+              "score": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+                "type": [
+                  "null",
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            }
+          },
+          "LoginRequest": {
+            "required": [
+              "email",
+              "password"
+            ],
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "password": {
+                "type": "string"
+              }
+            }
+          },
+          "MembershipRequest": {
+            "required": [
+              "studentId"
+            ],
+            "type": "object",
+            "properties": {
+              "studentId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "membershipRole": {
+                "type": "string",
+                "default": "Member"
+              }
+            }
+          },
+          "MilestoneRequest": {
+            "required": [
+              "title",
+              "description",
+              "dueAt"
+            ],
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "dueAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "ProfileRequest": {
+            "required": [
+              "displayName"
+            ],
+            "type": "object",
+            "properties": {
+              "displayName": {
+                "type": "string"
+              },
+              "degreeProgram": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "departmentId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "null",
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "studyLevel": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "null",
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "cgpa": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+                "type": [
+                  "null",
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              },
+              "biography": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "skills": {
+                "type": [
+                  "null",
+                  "array"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "researchInterests": {
+                "type": [
+                  "null",
+                  "array"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "officeLocation": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "researchBiography": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            }
+          },
+          "ProjectRequest": {
+            "required": [
+              "title",
+              "description",
+              "departmentId",
+              "positionCapacity",
+              "applicationDeadline",
+              "startDate",
+              "endDate",
+              "areaIds"
+            ],
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "departmentId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "positionCapacity": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "applicationDeadline": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "date-time"
+              },
+              "startDate": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "date"
+              },
+              "endDate": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "date"
+              },
+              "areaIds": {
+                "type": "array",
+                "items": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              }
+            }
+          },
+          "ProjectStatusRequest": {
+            "required": [
+              "status"
+            ],
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              }
+            }
+          },
+          "RegisterRequest": {
+            "required": [
+              "email",
+              "displayName",
+              "password",
+              "role",
+              "number",
+              "departmentId",
+              "degreeProgram"
+            ],
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "password": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "number": {
+                "type": "string"
+              },
+              "departmentId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "degreeProgram": {
+                "type": "string"
+              },
+              "studyLevel": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32",
+                "default": 1
+              }
+            }
+          },
+          "RequirementRequest": {
+            "required": [
+              "requirementType",
+              "criterionText",
+              "isMandatory"
+            ],
+            "type": "object",
+            "properties": {
+              "requirementType": {
+                "type": "string"
+              },
+              "criterionText": {
+                "type": "string"
+              },
+              "isMandatory": {
+                "type": "boolean"
+              }
+            }
+          },
+          "SubmissionRequest": {
+            "required": [
+              "contentUri"
+            ],
+            "type": "object",
+            "properties": {
+              "contentUri": {
+                "type": "string"
+              },
+              "submissionNote": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            }
+          },
+          "TaskRequest": {
+            "required": [
+              "title",
+              "description",
+              "teamId",
+              "membershipId",
+              "milestoneId",
+              "dueAt"
+            ],
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "teamId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "membershipId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "milestoneId": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "null",
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              },
+              "dueAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "priority": {
+                "type": "string",
+                "default": "Normal"
+              }
+            }
+          },
+          "TaskStatusRequest": {
+            "required": [
+              "status"
+            ],
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              }
+            }
+          },
+          "TeamRequest": {
+            "required": [
+              "teamName"
+            ],
+            "type": "object",
+            "properties": {
+              "teamName": {
+                "type": "string"
+              }
+            }
+          },
+          "VisibilityRequest": {
+            "required": [
+              "visibility"
+            ],
+            "type": "object",
+            "properties": {
+              "visibility": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "tags": [
+        {
+          "name": "Accounts"
+        },
+        {
+          "name": "Applications"
+        },
+        {
+          "name": "Auth"
+        },
+        {
+          "name": "Catalog"
+        },
+        {
+          "name": "Collaboration"
+        },
+        {
+          "name": "Health"
+        },
+        {
+          "name": "Projects"
+        },
+        {
+          "name": "Reports"
+        },
+        {
+          "name": "Tasks"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "response": {
+      "userId": 81,
+      "displayName": "Initial Synthetic Administrator",
+      "role": "Administrator",
+      "expiresInSeconds": 3600
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/health/database",
+    "status": 200,
+    "response": [
+      {
+        "DatabaseName": "ZewailNexus",
+        "EngineVersion": "16.0.4315.2",
+        "TableCount": 17
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "status": 200,
+    "response": {
+      "account": {
+        "userId": 81,
+        "universityEmail": "initial-admin@example.edu",
+        "displayName": "Initial Synthetic Administrator",
+        "role": "Administrator",
+        "accountStatus": "Active",
+        "createdAt": "2026-12-07T13:08:53.952"
+      },
+      "profile": null,
+      "skills": [],
+      "researchInterests": []
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalog/departments",
+    "status": 200,
+    "response": [
+      {
+        "DepartmentID": 4,
+        "DepartmentCode": "BIO",
+        "DepartmentName": "Biomedical Sciences",
+        "Description": "Interdisciplinary academic research in biomedical sciences."
+      },
+      {
+        "DepartmentID": 2,
+        "DepartmentCode": "CS",
+        "DepartmentName": "Computer Science",
+        "Description": "Interdisciplinary academic research in computer science."
+      },
+      {
+        "DepartmentID": 1,
+        "DepartmentCode": "DSAI",
+        "DepartmentName": "Data Science and AI",
+        "Description": "Interdisciplinary academic research in data science and ai."
+      },
+      {
+        "DepartmentID": 3,
+        "DepartmentCode": "ENG",
+        "DepartmentName": "Engineering",
+        "Description": "Interdisciplinary academic research in engineering."
+      },
+      {
+        "DepartmentID": 5,
+        "DepartmentCode": "ENV",
+        "DepartmentName": "Environmental Sciences",
+        "Description": "Interdisciplinary academic research in environmental sciences."
+      },
+      {
+        "DepartmentID": 6,
+        "DepartmentCode": "MAT",
+        "DepartmentName": "Materials Science",
+        "Description": "Interdisciplinary academic research in materials science."
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalog/areas",
+    "status": 200,
+    "response": [
+      {
+        "AreaID": 1,
+        "AreaName": "Artificial Intelligence",
+        "Description": "Student research in artificial intelligence."
+      },
+      {
+        "AreaID": 3,
+        "AreaName": "Biomedical Engineering",
+        "Description": "Student research in biomedical engineering."
+      },
+      {
+        "AreaID": 7,
+        "AreaName": "Computer Vision",
+        "Description": "Student research in computer vision."
+      },
+      {
+        "AreaID": 5,
+        "AreaName": "Data Science",
+        "Description": "Student research in data science."
+      },
+      {
+        "AreaID": 8,
+        "AreaName": "Materials Science",
+        "Description": "Student research in materials science."
+      },
+      {
+        "AreaID": 2,
+        "AreaName": "Robotics",
+        "Description": "Student research in robotics."
+      },
+      {
+        "AreaID": 4,
+        "AreaName": "Sustainable Energy",
+        "Description": "Student research in sustainable energy."
+      },
+      {
+        "AreaID": 6,
+        "AreaName": "Water Research",
+        "Description": "Student research in water research."
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/catalog/areas",
+    "status": 201,
+    "response": {
+      "id": 11
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/catalog/areas/11",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/areas/11",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/areas/1",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "The request conflicts with a database constraint or referenced academic history.",
+      "instance": "/api/catalog/areas/1",
+      "traceId": "0HNQKCF95UGVJ:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/catalog/departments",
+    "status": 201,
+    "response": {
+      "id": 9
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/catalog/departments/9",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/departments/9",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 201,
+    "response": {
+      "id": 92,
+      "status": "Active",
+      "message": "Student account created."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 201,
+    "response": {
+      "id": 93,
+      "status": "Inactive",
+      "message": "Faculty account created; administrator verification is required."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 403,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 403,
+      "detail": "The account is inactive or restricted; administrator activation is required.",
+      "instance": "/api/auth/login",
+      "traceId": "0HNQKCF95UGVP:00000001"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/93",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "response": {
+      "userId": 93,
+      "displayName": "Synthetic QA Professor",
+      "role": "Professor",
+      "expiresInSeconds": 3600
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "response": {
+      "userId": 92,
+      "displayName": "Synthetic QA Student student",
+      "role": "Student",
+      "expiresInSeconds": 3600
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/users",
+    "status": 403,
+    "response": null
+  },
+  {
+    "method": "PUT",
+    "path": "/api/me",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "PUT",
+    "path": "/api/me",
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "CGPA": [
+          "The field CGPA must be between 0 and 4."
+        ]
+      },
+      "traceId": "00-f0d9d69aad328c8f851d5958bd281d69-f97876a0d698c1d2-00"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/me",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects",
+    "status": 201,
+    "response": {
+      "id": 49
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/projects/49",
+    "status": 403,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/49",
+    "status": 200,
+    "response": {
+      "project": {
+        "ProjectID": 49,
+        "Title": "Synthetic QA Research 7424be14",
+        "Description": "Reproducible research into Egyptian academic data and responsible analysis.",
+        "ProjectStatus": "Draft",
+        "Visibility": "Hidden",
+        "PositionCapacity": 3,
+        "ApplicationDeadline": "2027-01-30T20:00:00",
+        "StartDate": "2027-02-01T00:00:00",
+        "EndDate": "2027-05-31T00:00:00",
+        "DepartmentID": 1,
+        "SupervisorUserID": 93,
+        "DepartmentName": "Data Science and AI",
+        "SupervisorName": "Synthetic QA Professor",
+        "AvailablePositions": 3
+      },
+      "areas": [
+        {
+          "AreaID": 1,
+          "AreaName": "Artificial Intelligence",
+          "ProjectAreaID": 97
+        },
+        {
+          "AreaID": 2,
+          "AreaName": "Robotics",
+          "ProjectAreaID": 98
+        }
+      ],
+      "requirements": []
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/projects/49",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/49/requirements",
+    "status": 201,
+    "response": {
+      "id": 123
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/projects/49/requirements/123",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/projects/49/requirements/123",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/49/status",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects?search=7424be14&departmentId=1&areaId=1",
+    "status": 200,
+    "response": [
+      {
+        "ProjectID": 49,
+        "Title": "Synthetic QA Research Updated 7424be14",
+        "Description": "Reproducible research into Egyptian academic data and responsible analysis.",
+        "ProjectStatus": "Open",
+        "Visibility": "Visible",
+        "PositionCapacity": 3,
+        "ApplicationDeadline": "2027-01-30T20:00:00",
+        "StartDate": "2027-02-01T00:00:00",
+        "EndDate": "2027-05-31T00:00:00",
+        "DepartmentID": 1,
+        "SupervisorUserID": 93,
+        "DepartmentName": "Data Science and AI",
+        "SupervisorName": "Synthetic QA Professor",
+        "AvailablePositions": 3
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects?search=%27%3B%20DROP%20TABLE%20dbo.ResearchProject%3B--",
+    "status": 200,
+    "response": []
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/49/workspace",
+    "status": 403,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 403,
+      "detail": "Your role or record ownership does not authorize this operation.",
+      "instance": "/api/projects/49/workspace",
+      "traceId": "0HNQKCF95UH0B:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects",
+    "status": 201,
+    "response": {
+      "id": 50
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/50/status",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/50/applications",
+    "status": 201,
+    "response": {
+      "id": 135
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/135/withdraw",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/50/applications",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "A record with this unique identity already exists.",
+      "instance": "/api/projects/50/applications",
+      "traceId": "0HNQKCF95UH0G:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/49/teams",
+    "status": 201,
+    "response": {
+      "id": 47
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/49/applications",
+    "status": 201,
+    "response": {
+      "id": 137
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/49/applications",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "A record with this unique identity already exists.",
+      "instance": "/api/projects/49/applications",
+      "traceId": "0HNQKCF95UH0J:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/137/decision",
+    "status": 400,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 400,
+      "detail": "Acceptance requires confirmed mandatory eligibility and a placement team.",
+      "instance": "/api/applications/137/decision",
+      "traceId": "0HNQKCF95UH0K:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/137/decision",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/49/workspace",
+    "status": 200,
+    "response": {
+      "project": {
+        "ProjectID": 49,
+        "Title": "Synthetic QA Research Updated 7424be14",
+        "Description": "Reproducible research into Egyptian academic data and responsible analysis.",
+        "ProjectStatus": "Open",
+        "Visibility": "Visible",
+        "PositionCapacity": 3,
+        "ApplicationDeadline": "2027-01-30T20:00:00",
+        "StartDate": "2027-02-01T00:00:00",
+        "EndDate": "2027-05-31T00:00:00",
+        "DepartmentID": 1,
+        "SupervisorUserID": 93,
+        "DepartmentName": "Data Science and AI",
+        "SupervisorName": "Synthetic QA Professor",
+        "AvailablePositions": 2
+      },
+      "teams": [
+        {
+          "TeamID": 47,
+          "TeamName": "Synthetic QA Team 7424be14",
+          "CreatedAt": "2026-12-07T13:13:04.388",
+          "TeamStatus": "Active",
+          "ProjectID": 49
+        }
+      ],
+      "memberships": [
+        {
+          "MembershipID": 47,
+          "JoinedAt": "2026-12-07T13:13:04.45",
+          "LeftAt": null,
+          "MembershipRole": "Member",
+          "StudentUserID": 92,
+          "TeamID": 47,
+          "DisplayName": "Synthetic QA Student",
+          "TeamName": "Synthetic QA Team 7424be14"
+        }
+      ],
+      "milestones": [],
+      "tasks": []
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/applications?projectId=49",
+    "status": 200,
+    "response": [
+      {
+        "ApplicationID": 137,
+        "AppliedAt": "2026-12-07T13:13:04.399",
+        "Motivation": "I can contribute Python analysis and reproducible research.",
+        "SupportingDocumentURI": "https://example.org/academic/cv",
+        "ApplicationStatus": "Accepted",
+        "ReviewedAt": "2026-12-07T13:13:04.45",
+        "DecisionNote": "All mandatory criteria verified",
+        "StudentUserID": 92,
+        "ProjectID": 49,
+        "ReviewerUserID": 93,
+        "Title": "Synthetic QA Research Updated 7424be14",
+        "StudentName": "Synthetic QA Student",
+        "CGPA": 3.5,
+        "DegreeProgram": "DSAI Engineering"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/49/milestones",
+    "status": 201,
+    "response": {
+      "id": 43
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/milestones/43",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/49/tasks",
+    "status": 201,
+    "response": {
+      "id": 83
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tasks/83",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks?projectId=49",
+    "status": 200,
+    "response": [
+      {
+        "TaskID": 83,
+        "Title": "Synthetic QA evidence task",
+        "Description": "Evaluate the baseline",
+        "TaskStatus": "Assigned",
+        "Priority": "High",
+        "AssignedAt": "2026-12-07T13:13:04.622",
+        "DueAt": "2027-02-08T12:00:00",
+        "CompletedAt": null,
+        "TeamID": 47,
+        "MembershipID": 47,
+        "MilestoneID": 43,
+        "ProjectID": 49,
+        "ProjectTitle": "Synthetic QA Research Updated 7424be14",
+        "AssigneeName": "Synthetic QA Student",
+        "StudentUserID": 92,
+        "LeftAt": null,
+        "MilestoneTitle": "QA baseline evidence review"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks/83",
+    "status": 200,
+    "response": {
+      "TaskID": 83,
+      "Title": "Synthetic QA evidence task",
+      "Description": "Evaluate the baseline",
+      "TaskStatus": "Assigned",
+      "Priority": "High",
+      "AssignedAt": "2026-12-07T13:13:04.622",
+      "DueAt": "2027-02-08T12:00:00",
+      "CompletedAt": null,
+      "TeamID": 47,
+      "MembershipID": 47,
+      "MilestoneID": 43,
+      "ProjectID": 49,
+      "ProjectTitle": "Synthetic QA Research Updated 7424be14",
+      "AssigneeName": "Synthetic QA Student",
+      "StudentUserID": 92,
+      "LeftAt": null,
+      "MilestoneTitle": "QA baseline evidence review"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/83/submissions",
+    "status": 201,
+    "response": {
+      "id": 55
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/83/submissions",
+    "status": 201,
+    "response": {
+      "id": 56
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/83/submissions",
+    "status": 201,
+    "response": {
+      "id": 57
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks/83/submissions",
+    "status": 200,
+    "response": [
+      {
+        "SubmissionID": 57,
+        "RevisionNumber": 3,
+        "SubmittedAt": "2026-12-07T13:13:04.765",
+        "ContentURI": "https://example.org/qa/concurrent-v2",
+        "SubmissionNote": "Concurrent revision",
+        "TaskID": 83,
+        "EvaluationID": null,
+        "EvaluatedAt": null,
+        "Feedback": null,
+        "Outcome": null,
+        "Score": null,
+        "ProfessorUserID": null
+      },
+      {
+        "SubmissionID": 56,
+        "RevisionNumber": 2,
+        "SubmittedAt": "2026-12-07T13:13:04.753",
+        "ContentURI": "https://example.org/qa/concurrent-v3",
+        "SubmissionNote": "Concurrent revision",
+        "TaskID": 83,
+        "EvaluationID": null,
+        "EvaluatedAt": null,
+        "Feedback": null,
+        "Outcome": null,
+        "Score": null,
+        "ProfessorUserID": null
+      },
+      {
+        "SubmissionID": 55,
+        "RevisionNumber": 1,
+        "SubmittedAt": "2026-12-07T13:13:04.738",
+        "ContentURI": "https://example.org/qa/report-v1",
+        "SubmissionNote": "Initial evidence",
+        "TaskID": 83,
+        "EvaluationID": null,
+        "EvaluatedAt": null,
+        "Feedback": null,
+        "Outcome": null,
+        "Score": null,
+        "ProfessorUserID": null
+      }
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tasks/83",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "Tasks with submitted versions cannot be reassigned or overwritten. Create a new task.",
+      "instance": "/api/tasks/83",
+      "traceId": "0HNQKCF95UH12:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/83/submissions",
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "ContentUri": [
+          "The ContentUri field is not a valid fully-qualified http, https, or ftp URL."
+        ]
+      },
+      "traceId": "00-a2bdf753a42b8c258d5faa3b2cee0945-b878cb3153962983-00"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/55/evaluation",
+    "status": 201,
+    "response": {
+      "id": 47
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/55/evaluation",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "A record with this unique identity already exists.",
+      "instance": "/api/submissions/55/evaluation",
+      "traceId": "0HNQKCF95UH15:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/55/evaluation",
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "Score": [
+          "The field Score must be between 0 and 100."
+        ]
+      },
+      "traceId": "00-feedccc01e4b6ed80fa129a4b8951c3d-d3f6fbb7f0c5051b-00"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks/83/submissions",
+    "status": 200,
+    "response": [
+      {
+        "SubmissionID": 57,
+        "RevisionNumber": 3,
+        "SubmittedAt": "2026-12-07T13:13:04.765",
+        "ContentURI": "https://example.org/qa/concurrent-v2",
+        "SubmissionNote": "Concurrent revision",
+        "TaskID": 83,
+        "EvaluationID": null,
+        "EvaluatedAt": null,
+        "Feedback": null,
+        "Outcome": null,
+        "Score": null,
+        "ProfessorUserID": null
+      },
+      {
+        "SubmissionID": 56,
+        "RevisionNumber": 2,
+        "SubmittedAt": "2026-12-07T13:13:04.753",
+        "ContentURI": "https://example.org/qa/concurrent-v3",
+        "SubmissionNote": "Concurrent revision",
+        "TaskID": 83,
+        "EvaluationID": null,
+        "EvaluatedAt": null,
+        "Feedback": null,
+        "Outcome": null,
+        "Score": null,
+        "ProfessorUserID": null
+      },
+      {
+        "SubmissionID": 55,
+        "RevisionNumber": 1,
+        "SubmittedAt": "2026-12-07T13:13:04.738",
+        "ContentURI": "https://example.org/qa/report-v1",
+        "SubmissionNote": "Initial evidence",
+        "TaskID": 83,
+        "EvaluationID": 47,
+        "EvaluatedAt": "2026-12-07T13:13:04.844",
+        "Feedback": "Clear reproducible evidence",
+        "Outcome": "Approved",
+        "Score": 92.0,
+        "ProfessorUserID": 93
+      }
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/memberships/47",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/83/submissions",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "Only the current eligible assignee can submit work on an active task.",
+      "instance": "/api/tasks/83/submissions",
+      "traceId": "0HNQKCF95UH19:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/teams/47/memberships",
+    "status": 201,
+    "response": {
+      "id": 48
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/83/submissions",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "Only the current eligible assignee can submit work on an active task.",
+      "instance": "/api/tasks/83/submissions",
+      "traceId": "0HNQKCF95UH1B:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/teams/47/memberships",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "The student already participates in this project; intervals cannot overlap.",
+      "instance": "/api/teams/47/memberships",
+      "traceId": "0HNQKCF95UH1C:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/milestones/43/complete",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/83/status",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/projects",
+    "status": 200,
+    "response": [
+      {
+        "ProjectID": 49,
+        "Title": "Synthetic QA Research Updated 7424be14",
+        "ProjectStatus": "Open",
+        "PositionCapacity": 3,
+        "ActiveParticipants": 1,
+        "Applications": 1,
+        "TaskCount": 1,
+        "CompletedTasks": 1
+      },
+      {
+        "ProjectID": 50,
+        "Title": "Synthetic Withdrawal QA 7424be14",
+        "ProjectStatus": "Open",
+        "PositionCapacity": 3,
+        "ActiveParticipants": 0,
+        "Applications": 1,
+        "TaskCount": 0,
+        "CompletedTasks": 0
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/evaluations",
+    "status": 200,
+    "response": [
+      {
+        "ProjectID": 49,
+        "Title": "Synthetic QA Research Updated 7424be14",
+        "EvaluationCount": 1,
+        "AverageScore": 92.0,
+        "MinimumScore": 92.0,
+        "MaximumScore": 92.0
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/summary",
+    "status": 200,
+    "response": [
+      {
+        "Projects": 48,
+        "Students": 48,
+        "Professors": 43,
+        "Applications": 130,
+        "CurrentStudentParticipants": 21
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/summary",
+    "status": 200,
+    "response": [
+      {
+        "Applications": 2,
+        "ActiveProjects": 1,
+        "CompletedTasks": 1
+      }
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/projects/49/visibility",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/49/workspace",
+    "status": 200,
+    "response": {
+      "project": {
+        "ProjectID": 49,
+        "Title": "Synthetic QA Research Updated 7424be14",
+        "Description": "Reproducible research into Egyptian academic data and responsible analysis.",
+        "ProjectStatus": "Closed",
+        "Visibility": "Hidden",
+        "PositionCapacity": 3,
+        "ApplicationDeadline": "2027-01-30T20:00:00",
+        "StartDate": "2027-02-01T00:00:00",
+        "EndDate": "2027-05-31T00:00:00",
+        "DepartmentID": 1,
+        "SupervisorUserID": 93,
+        "DepartmentName": "Data Science and AI",
+        "SupervisorName": "Synthetic QA Professor",
+        "AvailablePositions": 2
+      },
+      "teams": [
+        {
+          "TeamID": 47,
+          "TeamName": "Synthetic QA Team 7424be14",
+          "CreatedAt": "2026-12-07T13:13:04.388",
+          "TeamStatus": "Active",
+          "ProjectID": 49
+        }
+      ],
+      "memberships": [
+        {
+          "MembershipID": 47,
+          "JoinedAt": "2026-12-07T13:13:04.45",
+          "LeftAt": "2026-12-07T13:13:04.895",
+          "MembershipRole": "Member",
+          "StudentUserID": 92,
+          "TeamID": 47,
+          "DisplayName": "Synthetic QA Student",
+          "TeamName": "Synthetic QA Team 7424be14"
+        },
+        {
+          "MembershipID": 48,
+          "JoinedAt": "2026-12-07T13:13:04.951",
+          "LeftAt": null,
+          "MembershipRole": "Member",
+          "StudentUserID": 92,
+          "TeamID": 47,
+          "DisplayName": "Synthetic QA Student",
+          "TeamName": "Synthetic QA Team 7424be14"
+        }
+      ],
+      "milestones": [
+        {
+          "MilestoneID": 43,
+          "Title": "QA baseline evidence review",
+          "Description": "Updated research checkpoint",
+          "DueAt": "2027-02-11T12:00:00",
+          "CompletedAt": "2026-12-07T13:13:05.007",
+          "ProjectID": 49
+        }
+      ],
+      "tasks": [
+        {
+          "TaskID": 83,
+          "Title": "Synthetic QA evidence task",
+          "Description": "Evaluate the baseline",
+          "TaskStatus": "Completed",
+          "Priority": "High",
+          "AssignedAt": "2026-12-07T13:13:04.622",
+          "DueAt": "2027-02-08T12:00:00",
+          "CompletedAt": "2026-12-07T13:13:05.034",
+          "TeamID": 47,
+          "MembershipID": 47,
+          "MilestoneID": 43,
+          "ProjectID": 49,
+          "ProjectTitle": "Synthetic QA Research Updated 7424be14",
+          "AssigneeName": "Synthetic QA Student",
+          "StudentUserID": 92,
+          "LeftAt": "2026-12-07T13:13:04.895",
+          "MilestoneTitle": "QA baseline evidence review"
+        }
+      ]
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/projects/49/visibility",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/teams/47/archive",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/92",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "An academic profile prevents role reassignment. Preserve its identity and research history.",
+      "instance": "/api/admin/users/92",
+      "traceId": "0HNQKCF95UH1N:00000001"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/92",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "status": 401,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 201,
+    "response": {
+      "id": 94,
+      "status": "Active",
+      "message": "Student account created."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 201,
+    "response": {
+      "id": 95,
+      "status": "Active",
+      "message": "Student account created."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "response": {
+      "userId": 94,
+      "displayName": "Synthetic QA Student race1",
+      "role": "Student",
+      "expiresInSeconds": 3600
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "response": {
+      "userId": 95,
+      "displayName": "Synthetic QA Student race2",
+      "role": "Student",
+      "expiresInSeconds": 3600
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects",
+    "status": 201,
+    "response": {
+      "id": 51
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/51/status",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/51/teams",
+    "status": 201,
+    "response": {
+      "id": 48
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/51/applications",
+    "status": 201,
+    "response": {
+      "id": 139
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/51/applications",
+    "status": 201,
+    "response": {
+      "id": 140
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/139/decision",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/140/decision",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "No position is available. The pending application is unchanged.",
+      "instance": "/api/applications/140/decision",
+      "traceId": "0HNQKCF95UH24:00000001"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/51/workspace",
+    "status": 200,
+    "response": {
+      "project": {
+        "ProjectID": 51,
+        "Title": "Synthetic Final Seat 7424be14",
+        "Description": "Reproducible research into Egyptian academic data and responsible analysis.",
+        "ProjectStatus": "Open",
+        "Visibility": "Visible",
+        "PositionCapacity": 1,
+        "ApplicationDeadline": "2027-01-30T20:00:00",
+        "StartDate": "2027-02-01T00:00:00",
+        "EndDate": "2027-05-31T00:00:00",
+        "DepartmentID": 1,
+        "SupervisorUserID": 93,
+        "DepartmentName": "Data Science and AI",
+        "SupervisorName": "Synthetic QA Professor",
+        "AvailablePositions": 0
+      },
+      "teams": [
+        {
+          "TeamID": 48,
+          "TeamName": "Final Seat Team 7424be14",
+          "CreatedAt": "2026-12-07T13:13:05.844",
+          "TeamStatus": "Active",
+          "ProjectID": 51
+        }
+      ],
+      "memberships": [
+        {
+          "MembershipID": 49,
+          "JoinedAt": "2026-12-07T13:13:05.873",
+          "LeftAt": null,
+          "MembershipRole": "Member",
+          "StudentUserID": 94,
+          "TeamID": 48,
+          "DisplayName": "Synthetic QA Student race1",
+          "TeamName": "Final Seat Team 7424be14"
+        }
+      ],
+      "milestones": [],
+      "tasks": []
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/51/workspace",
+    "status": 200,
+    "response": {
+      "project": {
+        "ProjectID": 51,
+        "Title": "Synthetic Final Seat 7424be14",
+        "Description": "Reproducible research into Egyptian academic data and responsible analysis.",
+        "ProjectStatus": "Open",
+        "Visibility": "Visible",
+        "PositionCapacity": 1,
+        "ApplicationDeadline": "2027-01-30T20:00:00",
+        "StartDate": "2027-02-01T00:00:00",
+        "EndDate": "2027-05-31T00:00:00",
+        "DepartmentID": 1,
+        "SupervisorUserID": 93,
+        "DepartmentName": "Data Science and AI",
+        "SupervisorName": "Synthetic QA Professor",
+        "AvailablePositions": 0
+      },
+      "teams": [
+        {
+          "TeamID": 48,
+          "TeamName": "Final Seat Team 7424be14",
+          "CreatedAt": "2026-12-07T13:13:05.844",
+          "TeamStatus": "Active",
+          "ProjectID": 51
+        }
+      ],
+      "memberships": [
+        {
+          "MembershipID": 49,
+          "JoinedAt": "2026-12-07T13:13:05.873",
+          "LeftAt": null,
+          "MembershipRole": "Member",
+          "StudentUserID": 94,
+          "TeamID": 48,
+          "DisplayName": "Synthetic QA Student race1",
+          "TeamName": "Final Seat Team 7424be14"
+        }
+      ],
+      "milestones": [],
+      "tasks": []
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/140/decision",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/51/status",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/51/status",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "This project lifecycle transition is not permitted.",
+      "instance": "/api/projects/51/status",
+      "traceId": "0HNQKCF95UH29:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/administrators",
+    "status": 201,
+    "response": {
+      "id": 96
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/96",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "response": {
+      "userId": 96,
+      "displayName": "Synthetic Converted Student 7424be14",
+      "role": "Student",
+      "expiresInSeconds": 3600
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "status": 200,
+    "response": {
+      "account": {
+        "userId": 81,
+        "universityEmail": "initial-admin@example.edu",
+        "displayName": "Initial Synthetic Administrator",
+        "role": "Administrator",
+        "accountStatus": "Active",
+        "createdAt": "2026-12-07T13:08:53.952"
+      },
+      "profile": null,
+      "skills": [],
+      "researchInterests": []
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/81",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "You cannot deactivate your own administrator session or remove its role.",
+      "instance": "/api/admin/users/81",
+      "traceId": "0HNQKCF95UH2E:00000001"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/users?search=7424be14",
+    "status": 200,
+    "response": [
+      {
+        "UserID": 96,
+        "UniversityEmail": "admin-7424be14@example.edu",
+        "DisplayName": "Synthetic Converted Student 7424be14",
+        "Role": "Student",
+        "AccountStatus": "Active",
+        "CreatedAt": "2026-12-07T13:13:06.052"
+      },
+      {
+        "UserID": 93,
+        "UniversityEmail": "professor-professor-7424be14@example.edu",
+        "DisplayName": "Synthetic QA Professor",
+        "Role": "Professor",
+        "AccountStatus": "Active",
+        "CreatedAt": "2026-12-07T13:13:03.46"
+      },
+      {
+        "UserID": 92,
+        "UniversityEmail": "student-student-7424be14@example.edu",
+        "DisplayName": "Synthetic QA Student",
+        "Role": "Student",
+        "AccountStatus": "Restricted",
+        "CreatedAt": "2026-12-07T13:13:03.32"
+      },
+      {
+        "UserID": 94,
+        "UniversityEmail": "student-race1-7424be14@example.edu",
+        "DisplayName": "Synthetic QA Student race1",
+        "Role": "Student",
+        "AccountStatus": "Active",
+        "CreatedAt": "2026-12-07T13:13:05.418"
+      },
+      {
+        "UserID": 95,
+        "UniversityEmail": "student-race2-7424be14@example.edu",
+        "DisplayName": "Synthetic QA Student race2",
+        "Role": "Student",
+        "AccountStatus": "Active",
+        "CreatedAt": "2026-12-07T13:13:05.578"
+      }
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/areas/1",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "The request conflicts with a database constraint or referenced academic history.",
+      "instance": "/api/catalog/areas/1",
+      "traceId": "0HNQKCF95UH2G:00000001"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/areas/1",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "The request conflicts with a database constraint or referenced academic history.",
+      "instance": "/api/catalog/areas/1",
+      "traceId": "0HNQKCF95UH2H:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/password",
+    "status": 200,
+    "response": {
+      "message": "Password updated. Sign in again; all previous credential versions are invalid."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "status": 401,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 401,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 401,
+      "detail": "Email or password is incorrect.",
+      "instance": "/api/auth/login",
+      "traceId": "0HNQKCF95UH2K:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "response": {
+      "userId": 94,
+      "displayName": "Synthetic QA Student race1",
+      "role": "Student",
+      "expiresInSeconds": 3600
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "status": 204,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "status": 401,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/health/database",
+    "status": 200,
+    "response": [
+      {
+        "DatabaseName": "ZewailNexus",
+        "EngineVersion": "16.0.4315.2",
+        "TableCount": 17
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects",
+    "status": 409,
+    "response": {
+      "title": "Request could not be completed",
+      "status": 409,
+      "detail": "The request conflicts with a database constraint or referenced academic history.",
+      "instance": "/api/projects",
+      "traceId": "0HNQKCF95UH2P:00000001"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects",
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "PositionCapacity": [
+          "The field PositionCapacity must be between 1 and 2147483647."
+        ]
+      },
+      "traceId": "00-32a61116239c90398f820c5a8578383c-b61a2468156b36a8-00"
+    }
+  }
+]

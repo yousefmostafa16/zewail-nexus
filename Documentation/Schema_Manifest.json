@@ -1,0 +1,738 @@
+{
+  "tables": {
+    "UserAccount": [
+      [
+        "UserID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "UniversityEmail",
+        "NVARCHAR(254) COLLATE Latin1_General_100_CI_AS",
+        false,
+        "UNIQUE"
+      ],
+      [
+        "DisplayName",
+        "NVARCHAR(180)",
+        false,
+        ""
+      ],
+      [
+        "PasswordHash",
+        "NVARCHAR(512)",
+        false,
+        ""
+      ],
+      [
+        "Role",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "AccountStatus",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "DEFAULT SYSUTCDATETIME()"
+      ]
+    ],
+    "Department": [
+      [
+        "DepartmentID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "DepartmentCode",
+        "NVARCHAR(32)",
+        false,
+        "UNIQUE"
+      ],
+      [
+        "DepartmentName",
+        "NVARCHAR(160)",
+        false,
+        "UNIQUE"
+      ],
+      [
+        "Description",
+        "NVARCHAR(MAX)",
+        true,
+        ""
+      ]
+    ],
+    "ResearchArea": [
+      [
+        "AreaID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "AreaName",
+        "NVARCHAR(160)",
+        false,
+        "UNIQUE"
+      ],
+      [
+        "Description",
+        "NVARCHAR(MAX)",
+        true,
+        ""
+      ]
+    ],
+    "StudentProfile": [
+      [
+        "UserID",
+        "INT",
+        false,
+        "PRIMARY KEY REFERENCES dbo.UserAccount(UserID)"
+      ],
+      [
+        "StudentNumber",
+        "NVARCHAR(40)",
+        false,
+        "UNIQUE"
+      ],
+      [
+        "DegreeProgram",
+        "NVARCHAR(160)",
+        false,
+        ""
+      ],
+      [
+        "StudyLevel",
+        "INT",
+        false,
+        ""
+      ],
+      [
+        "CGPA",
+        "DECIMAL(5,4)",
+        true,
+        ""
+      ],
+      [
+        "Biography",
+        "NVARCHAR(MAX)",
+        true,
+        ""
+      ],
+      [
+        "DepartmentID",
+        "INT",
+        false,
+        "REFERENCES dbo.Department(DepartmentID)"
+      ]
+    ],
+    "ProfessorProfile": [
+      [
+        "UserID",
+        "INT",
+        false,
+        "PRIMARY KEY REFERENCES dbo.UserAccount(UserID)"
+      ],
+      [
+        "StaffNumber",
+        "NVARCHAR(40)",
+        false,
+        "UNIQUE"
+      ],
+      [
+        "AcademicRank",
+        "NVARCHAR(100)",
+        false,
+        ""
+      ],
+      [
+        "OfficeLocation",
+        "NVARCHAR(160)",
+        true,
+        ""
+      ],
+      [
+        "ResearchBiography",
+        "NVARCHAR(MAX)",
+        true,
+        ""
+      ],
+      [
+        "DepartmentID",
+        "INT",
+        false,
+        "REFERENCES dbo.Department(DepartmentID)"
+      ]
+    ],
+    "StudentSkill": [
+      [
+        "UserID",
+        "INT",
+        false,
+        "REFERENCES dbo.StudentProfile(UserID)"
+      ],
+      [
+        "Skill",
+        "NVARCHAR(200)",
+        false,
+        ""
+      ]
+    ],
+    "StudentResearchInterest": [
+      [
+        "UserID",
+        "INT",
+        false,
+        "REFERENCES dbo.StudentProfile(UserID)"
+      ],
+      [
+        "ResearchInterest",
+        "NVARCHAR(200)",
+        false,
+        ""
+      ]
+    ],
+    "ResearchProject": [
+      [
+        "ProjectID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "Title",
+        "NVARCHAR(240)",
+        false,
+        ""
+      ],
+      [
+        "Description",
+        "NVARCHAR(MAX)",
+        false,
+        ""
+      ],
+      [
+        "ProjectStatus",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "Visibility",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "PositionCapacity",
+        "INT",
+        false,
+        ""
+      ],
+      [
+        "ApplicationDeadline",
+        "DATETIME2(3)",
+        true,
+        ""
+      ],
+      [
+        "StartDate",
+        "DATE",
+        true,
+        ""
+      ],
+      [
+        "EndDate",
+        "DATE",
+        true,
+        ""
+      ],
+      [
+        "DepartmentID",
+        "INT",
+        false,
+        "REFERENCES dbo.Department(DepartmentID)"
+      ],
+      [
+        "SupervisorUserID",
+        "INT",
+        false,
+        "REFERENCES dbo.ProfessorProfile(UserID)"
+      ]
+    ],
+    "ProjectArea": [
+      [
+        "ProjectAreaID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "ProjectID",
+        "INT",
+        false,
+        "REFERENCES dbo.ResearchProject(ProjectID)"
+      ],
+      [
+        "AreaID",
+        "INT",
+        false,
+        "REFERENCES dbo.ResearchArea(AreaID)"
+      ]
+    ],
+    "ProjectRequirement": [
+      [
+        "RequirementID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "RequirementType",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "CriterionText",
+        "NVARCHAR(MAX)",
+        false,
+        ""
+      ],
+      [
+        "IsMandatory",
+        "BIT",
+        false,
+        ""
+      ],
+      [
+        "ProjectID",
+        "INT",
+        false,
+        "REFERENCES dbo.ResearchProject(ProjectID)"
+      ]
+    ],
+    "ResearchApplication": [
+      [
+        "ApplicationID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "AppliedAt",
+        "DATETIME2(3)",
+        false,
+        ""
+      ],
+      [
+        "Motivation",
+        "NVARCHAR(MAX)",
+        false,
+        ""
+      ],
+      [
+        "SupportingDocumentURI",
+        "NVARCHAR(2048)",
+        true,
+        ""
+      ],
+      [
+        "ApplicationStatus",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "ReviewedAt",
+        "DATETIME2(3)",
+        true,
+        ""
+      ],
+      [
+        "DecisionNote",
+        "NVARCHAR(MAX)",
+        true,
+        ""
+      ],
+      [
+        "StudentUserID",
+        "INT",
+        false,
+        "REFERENCES dbo.StudentProfile(UserID)"
+      ],
+      [
+        "ProjectID",
+        "INT",
+        false,
+        "REFERENCES dbo.ResearchProject(ProjectID)"
+      ],
+      [
+        "ReviewerUserID",
+        "INT",
+        true,
+        "REFERENCES dbo.ProfessorProfile(UserID)"
+      ]
+    ],
+    "ResearchTeam": [
+      [
+        "TeamID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "TeamName",
+        "NVARCHAR(160)",
+        false,
+        ""
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        ""
+      ],
+      [
+        "TeamStatus",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "ProjectID",
+        "INT",
+        false,
+        "REFERENCES dbo.ResearchProject(ProjectID)"
+      ]
+    ],
+    "TeamMembership": [
+      [
+        "MembershipID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "JoinedAt",
+        "DATETIME2(3)",
+        false,
+        ""
+      ],
+      [
+        "LeftAt",
+        "DATETIME2(3)",
+        true,
+        ""
+      ],
+      [
+        "MembershipRole",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "StudentUserID",
+        "INT",
+        false,
+        "REFERENCES dbo.StudentProfile(UserID)"
+      ],
+      [
+        "TeamID",
+        "INT",
+        false,
+        "REFERENCES dbo.ResearchTeam(TeamID)"
+      ]
+    ],
+    "Milestone": [
+      [
+        "MilestoneID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "Title",
+        "NVARCHAR(240)",
+        false,
+        ""
+      ],
+      [
+        "Description",
+        "NVARCHAR(MAX)",
+        true,
+        ""
+      ],
+      [
+        "DueAt",
+        "DATETIME2(3)",
+        false,
+        ""
+      ],
+      [
+        "CompletedAt",
+        "DATETIME2(3)",
+        true,
+        ""
+      ],
+      [
+        "ProjectID",
+        "INT",
+        false,
+        "REFERENCES dbo.ResearchProject(ProjectID)"
+      ]
+    ],
+    "Task": [
+      [
+        "TaskID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "Title",
+        "NVARCHAR(240)",
+        false,
+        ""
+      ],
+      [
+        "Description",
+        "NVARCHAR(MAX)",
+        true,
+        ""
+      ],
+      [
+        "TaskStatus",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "Priority",
+        "NVARCHAR(16)",
+        false,
+        ""
+      ],
+      [
+        "AssignedAt",
+        "DATETIME2(3)",
+        false,
+        ""
+      ],
+      [
+        "DueAt",
+        "DATETIME2(3)",
+        false,
+        ""
+      ],
+      [
+        "CompletedAt",
+        "DATETIME2(3)",
+        true,
+        ""
+      ],
+      [
+        "TeamID",
+        "INT",
+        false,
+        "REFERENCES dbo.ResearchTeam(TeamID)"
+      ],
+      [
+        "MembershipID",
+        "INT",
+        false,
+        ""
+      ],
+      [
+        "MilestoneID",
+        "INT",
+        true,
+        "REFERENCES dbo.Milestone(MilestoneID)"
+      ]
+    ],
+    "TaskSubmission": [
+      [
+        "SubmissionID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "RevisionNumber",
+        "INT",
+        false,
+        ""
+      ],
+      [
+        "SubmittedAt",
+        "DATETIME2(3)",
+        false,
+        ""
+      ],
+      [
+        "ContentURI",
+        "NVARCHAR(2048)",
+        false,
+        ""
+      ],
+      [
+        "SubmissionNote",
+        "NVARCHAR(MAX)",
+        true,
+        ""
+      ],
+      [
+        "TaskID",
+        "INT",
+        false,
+        "REFERENCES dbo.Task(TaskID)"
+      ]
+    ],
+    "ProjectEvaluation": [
+      [
+        "EvaluationID",
+        "INT",
+        false,
+        "IDENTITY(1,1) PRIMARY KEY"
+      ],
+      [
+        "EvaluatedAt",
+        "DATETIME2(3)",
+        false,
+        ""
+      ],
+      [
+        "Feedback",
+        "NVARCHAR(MAX)",
+        false,
+        ""
+      ],
+      [
+        "Outcome",
+        "NVARCHAR(24)",
+        false,
+        ""
+      ],
+      [
+        "Score",
+        "DECIMAL(5,2)",
+        true,
+        ""
+      ],
+      [
+        "ProfessorUserID",
+        "INT",
+        false,
+        "REFERENCES dbo.ProfessorProfile(UserID)"
+      ],
+      [
+        "SubmissionID",
+        "INT",
+        false,
+        "UNIQUE REFERENCES dbo.TaskSubmission(SubmissionID)"
+      ]
+    ]
+  },
+  "checks": {
+    "UserAccount": [
+      "Role IN ('Student','Professor','Administrator')",
+      "AccountStatus IN ('Active','Inactive','Restricted')",
+      "DATALENGTH(UniversityEmail)=DATALENGTH(LTRIM(RTRIM(UniversityEmail))) AND UniversityEmail LIKE N'%_@_%._%'"
+    ],
+    "StudentProfile": [
+      "StudyLevel>0",
+      "CGPA BETWEEN 0 AND 4"
+    ],
+    "ResearchProject": [
+      "ProjectStatus IN ('Draft','Open','Closed','InProgress','Completed','Cancelled')",
+      "Visibility IN ('Visible','Hidden')",
+      "PositionCapacity>0",
+      "ProjectStatus<>'Open' OR (Visibility='Visible' AND ApplicationDeadline IS NOT NULL AND StartDate IS NOT NULL)",
+      "EndDate IS NULL OR (StartDate IS NOT NULL AND EndDate>=StartDate)"
+    ],
+    "ProjectRequirement": [
+      "RequirementType IN ('Skill','Academic','Other')"
+    ],
+    "ResearchApplication": [
+      "ApplicationStatus IN ('Pending','Accepted','Rejected','Withdrawn')",
+      "(ApplicationStatus IN ('Pending','Withdrawn') AND ReviewerUserID IS NULL AND ReviewedAt IS NULL) OR (ApplicationStatus IN ('Accepted','Rejected') AND ReviewerUserID IS NOT NULL AND ReviewedAt IS NOT NULL AND ReviewedAt>=AppliedAt)"
+    ],
+    "ResearchTeam": [
+      "TeamStatus IN ('Active','Archived')"
+    ],
+    "TeamMembership": [
+      "MembershipRole IN ('Member','Leader')",
+      "LeftAt IS NULL OR LeftAt>JoinedAt"
+    ],
+    "Task": [
+      "TaskStatus IN ('Assigned','InProgress','Completed','Cancelled')",
+      "Priority IN ('Low','Normal','High')",
+      "DueAt>=AssignedAt",
+      "(TaskStatus='Completed' AND CompletedAt IS NOT NULL AND CompletedAt>=AssignedAt) OR (TaskStatus<>'Completed' AND CompletedAt IS NULL)"
+    ],
+    "TaskSubmission": [
+      "RevisionNumber>0"
+    ],
+    "ProjectEvaluation": [
+      "Outcome IN ('Approved','RevisionRequested','NotApproved')",
+      "Score BETWEEN 0 AND 100"
+    ]
+  },
+  "extraConstraints": {
+    "StudentSkill": [
+      "PRIMARY KEY(UserID,Skill)"
+    ],
+    "StudentResearchInterest": [
+      "PRIMARY KEY(UserID,ResearchInterest)"
+    ],
+    "ResearchProject": [
+      "UNIQUE(ProjectID,SupervisorUserID)"
+    ],
+    "ProjectArea": [
+      "UNIQUE(ProjectID,AreaID)"
+    ],
+    "ResearchApplication": [
+      "UNIQUE(StudentUserID,ProjectID)",
+      "FOREIGN KEY(ProjectID,ReviewerUserID) REFERENCES dbo.ResearchProject(ProjectID,SupervisorUserID)"
+    ],
+    "ResearchTeam": [
+      "UNIQUE(ProjectID,TeamName)"
+    ],
+    "TeamMembership": [
+      "UNIQUE(MembershipID,TeamID)"
+    ],
+    "Task": [
+      "FOREIGN KEY(MembershipID,TeamID) REFERENCES dbo.TeamMembership(MembershipID,TeamID)"
+    ],
+    "TaskSubmission": [
+      "UNIQUE(TaskID,RevisionNumber)"
+    ]
+  },
+  "counts": {
+    "UserAccount": 80,
+    "Department": 6,
+    "ResearchArea": 8,
+    "StudentProfile": 40,
+    "ProfessorProfile": 40,
+    "StudentSkill": 120,
+    "StudentResearchInterest": 80,
+    "ResearchProject": 40,
+    "ProjectArea": 80,
+    "ProjectRequirement": 120,
+    "ResearchApplication": 120,
+    "ResearchTeam": 40,
+    "TeamMembership": 40,
+    "Milestone": 40,
+    "Task": 80,
+    "TaskSubmission": 50,
+    "ProjectEvaluation": 40
+  }
+}

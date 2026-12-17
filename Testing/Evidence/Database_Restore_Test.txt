@@ -1,0 +1,4 @@
+RestoredAccounts=80
+RestoredProjects=40
+RestoredApplications=120
+SQL file completed successfully: restore_test.sql

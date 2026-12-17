@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.env
+.env.*
+secrets.json
+*.user
+*.suo
+__pycache__/
+*.pyc
+
+# Node toolchain and the static demo build output
+node_modules/
+Frontend/dist-demo/

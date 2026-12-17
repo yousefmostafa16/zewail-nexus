@@ -1,0 +1,18 @@
+  Determining projects to restore...
+Backend/ZewailNexus.Tests/ZewailNexus.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [Backend/ZewailNexus.sln]
+Backend/ZewailNexus.API/ZewailNexus.API.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [Backend/ZewailNexus.sln]
+  All projects are up-to-date for restore.
+Backend/ZewailNexus.API/ZewailNexus.API.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  ZewailNexus.API -> Backend/ZewailNexus.API/bin/Release/net10.0/ZewailNexus.API.dll
+Backend/ZewailNexus.Tests/ZewailNexus.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  ZewailNexus.Tests -> Backend/ZewailNexus.Tests/bin/Release/net10.0/ZewailNexus.Tests.dll
+
+Build succeeded.
+
+Backend/ZewailNexus.API/ZewailNexus.API.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+Backend/ZewailNexus.Tests/ZewailNexus.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.39
+0

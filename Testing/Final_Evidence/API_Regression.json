@@ -1,0 +1,762 @@
+[
+  {
+    "id": "API001",
+    "feature": "Liveness is available without claiming database success",
+    "expected": "HTTP 200 with running API status",
+    "actual": "HTTP 200 with running API status",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API002",
+    "feature": "Unauthenticated research access is rejected",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API003",
+    "feature": "OpenAPI document is generated from actual controllers",
+    "expected": "HTTP 200 with the API contract",
+    "actual": "HTTP 200 with the API contract",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API004",
+    "feature": "Initial administrator signs in using a real stored hash",
+    "expected": "HTTP 200 and an HttpOnly session cookie",
+    "actual": "HTTP 200 and an HttpOnly session cookie",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API005",
+    "feature": "ADO.NET reads the actual database identity and engine",
+    "expected": "HTTP 200 from SQL Server",
+    "actual": "HTTP 200 from SQL Server",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API006",
+    "feature": "Account responses do not expose password hashes",
+    "expected": "No passwordHash in the response",
+    "actual": "No passwordHash in the response",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API007",
+    "feature": "Real catalog rows can be read",
+    "expected": "At least six departments and eight research areas",
+    "actual": "At least six departments and eight research areas",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API008",
+    "feature": "Create a research area through ADO.NET",
+    "expected": "HTTP 201 and a new ID",
+    "actual": "HTTP 201 and a new ID",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API009",
+    "feature": "Update a catalog record through ADO.NET",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API010",
+    "feature": "Delete a permitted unused catalog record",
+    "expected": "HTTP 204; unused catalog item deleted",
+    "actual": "HTTP 204; unused catalog item deleted",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API011",
+    "feature": "Deletion of a referenced research area is protected",
+    "expected": "HTTP 409 and preserved project references",
+    "actual": "HTTP 409 and preserved project references",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API012",
+    "feature": "Create an unused department",
+    "expected": "HTTP 201",
+    "actual": "HTTP 201",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API013",
+    "feature": "Update an unused department",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API014",
+    "feature": "Delete an unused department",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API015",
+    "feature": "Student registration provisions account and subtype",
+    "expected": "HTTP 201 with one account and its academic profile",
+    "actual": "HTTP 201 with one account and its academic profile",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API016",
+    "feature": "Professor registration awaits administrator verification",
+    "expected": "HTTP 201 and an inactive professor account",
+    "actual": "HTTP 201 and an inactive professor account",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API017",
+    "feature": "Inactive faculty login is blocked",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API018",
+    "feature": "Administrator activates the faculty identity",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API019",
+    "feature": "Verified faculty login succeeds",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API020",
+    "feature": "Registered student login succeeds",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API021",
+    "feature": "Student cannot invoke administrator operations",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API022",
+    "feature": "Student profile, skill sets and interests are persisted",
+    "expected": "HTTP 204; values stored in approved profile tables",
+    "actual": "HTTP 204; values stored in approved profile tables",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API023",
+    "feature": "Out-of-range CGPA is rejected before SQL mutation",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API024",
+    "feature": "Faculty profile is persisted",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API025",
+    "feature": "Faculty creates a genuine SQL-backed draft",
+    "expected": "HTTP 201 and new ProjectID",
+    "actual": "HTTP 201 and new ProjectID",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API026",
+    "feature": "A different professor cannot be impersonated through the body",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API027",
+    "feature": "Draft project details are readable by its supervisor",
+    "expected": "HTTP 200 with Draft state",
+    "actual": "HTTP 200 with Draft state",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API028",
+    "feature": "Faculty edits project details and classifications",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API029",
+    "feature": "Faculty creates an eligibility criterion",
+    "expected": "HTTP 201",
+    "actual": "HTTP 201",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API030",
+    "feature": "Faculty updates the criterion",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API031",
+    "feature": "Faculty deletes a permitted criterion",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API032",
+    "feature": "Publication checks pass and make recruitment visible",
+    "expected": "HTTP 204 and visible Open state",
+    "actual": "HTTP 204 and visible Open state",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API033",
+    "feature": "Student search executes JOIN and eligibility filters",
+    "expected": "The new visible project is returned from SQL",
+    "actual": "The new visible project is returned from SQL",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API034",
+    "feature": "SQL-injection search text remains data",
+    "expected": "HTTP 200 with no rows and no executed SQL payload",
+    "actual": "HTTP 200 with no rows and no executed SQL payload",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API035",
+    "feature": "Workspace access requires membership for students",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API036",
+    "feature": "Student can withdraw a pending application",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API037",
+    "feature": "Withdrawn candidacy cannot be submitted again",
+    "expected": "HTTP 409 from the unique student-project candidacy",
+    "actual": "HTTP 409 from the unique student-project candidacy",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API038",
+    "feature": "Faculty creates a project research team",
+    "expected": "HTTP 201",
+    "actual": "HTTP 201",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API039",
+    "feature": "Student creates a SQL-backed application",
+    "expected": "HTTP 201 with pending candidacy",
+    "actual": "HTTP 201 with pending candidacy",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API040",
+    "feature": "Duplicate application is rejected",
+    "expected": "HTTP 409",
+    "actual": "HTTP 409",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API041",
+    "feature": "Academic decisions require eligibility confirmation",
+    "expected": "HTTP 400 and no partial admission",
+    "actual": "HTTP 400 and no partial admission",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API042",
+    "feature": "Acceptance atomically creates the first membership",
+    "expected": "HTTP 204; decision and initial placement committed together",
+    "actual": "HTTP 204; decision and initial placement committed together",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API043",
+    "feature": "Accepted student reads team and milestone relationships",
+    "expected": "HTTP 200 with authorized workspace",
+    "actual": "HTTP 200 with authorized workspace",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API044",
+    "feature": "Acceptance and joining timestamps match",
+    "expected": "Exactly the same persisted DATETIME2(3) timestamp",
+    "actual": "Exactly the same persisted DATETIME2(3) timestamp",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API045",
+    "feature": "Faculty creates a project milestone",
+    "expected": "HTTP 201",
+    "actual": "HTTP 201",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API046",
+    "feature": "Faculty updates the milestone",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API047",
+    "feature": "Task assignment writes validated relationship keys",
+    "expected": "HTTP 201 for a valid current membership",
+    "actual": "HTTP 201 for a valid current membership",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API048",
+    "feature": "Task can be edited before its first submission",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API049",
+    "feature": "Task list endpoint executes role-scoped retrieval",
+    "expected": "HTTP 200 with the personal assignment in the filtered list",
+    "actual": "HTTP 200 with the personal assignment in the filtered list",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API050",
+    "feature": "Student reads own task and deadline",
+    "expected": "HTTP 200 from joined SQL tables",
+    "actual": "HTTP 200 from joined SQL tables",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API051",
+    "feature": "Student submits a genuine versioned deliverable",
+    "expected": "HTTP 201 with immutable revision 1",
+    "actual": "HTTP 201 with immutable revision 1",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API052",
+    "feature": "Concurrent revisions receive distinct sequential numbers",
+    "expected": "Two HTTP 201 responses and immutable revision numbers 1, 2 and 3",
+    "actual": "Two HTTP 201 responses and immutable revision numbers 1, 2 and 3",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API053",
+    "feature": "Submitted task identity cannot be overwritten or reassigned",
+    "expected": "HTTP 409",
+    "actual": "HTTP 409",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API054",
+    "feature": "Non-HTTP submission URLs are rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API055",
+    "feature": "Supervisor evaluates exactly one submitted version",
+    "expected": "HTTP 201 with authorized evaluation",
+    "actual": "HTTP 201 with authorized evaluation",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API056",
+    "feature": "Duplicate evaluation is rejected by the database",
+    "expected": "HTTP 409",
+    "actual": "HTTP 409",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API057",
+    "feature": "Out-of-range evaluation score is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API058",
+    "feature": "Student can read submitted feedback",
+    "expected": "Persisted supervisor feedback and score are returned",
+    "actual": "Persisted supervisor feedback and score are returned",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API059",
+    "feature": "Membership end preserves history",
+    "expected": "HTTP 204; interval ended without deleting its key",
+    "actual": "HTTP 204; interval ended without deleting its key",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API060",
+    "feature": "Departed student cannot submit through the old interval",
+    "expected": "HTTP 409",
+    "actual": "HTTP 409",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API061",
+    "feature": "Returning student receives a new participation interval",
+    "expected": "HTTP 201 with a new MembershipID",
+    "actual": "HTTP 201 with a new MembershipID",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API062",
+    "feature": "Rejoining does not transfer old task authorship",
+    "expected": "HTTP 409 on the old assignment",
+    "actual": "HTTP 409 on the old assignment",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API063",
+    "feature": "A second simultaneous membership is rejected",
+    "expected": "HTTP 409",
+    "actual": "HTTP 409",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API064",
+    "feature": "Milestone completion is persisted",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API065",
+    "feature": "Task completion records a completion timestamp",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API066",
+    "feature": "Supervisor progress report executes aggregate SQL",
+    "expected": "Authorized COUNT/SUM progress rows",
+    "actual": "Authorized COUNT/SUM progress rows",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API067",
+    "feature": "Evaluation report executes AVG/MIN/MAX/GROUP BY/HAVING",
+    "expected": "Authorized evaluation aggregates",
+    "actual": "Authorized evaluation aggregates",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API068",
+    "feature": "University summary executes DISTINCT and aggregate queries",
+    "expected": "Institution-level SQL counts",
+    "actual": "Institution-level SQL counts",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API069",
+    "feature": "Student summary returns only personal research metrics",
+    "expected": "Personal SQL aggregate results",
+    "actual": "Personal SQL aggregate results",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API070",
+    "feature": "Administrator moderation closes open recruitment",
+    "expected": "HTTP 204; hidden recruitment becomes Closed",
+    "actual": "HTTP 204; hidden recruitment becomes Closed",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API071",
+    "feature": "Existing student retains access to hidden historical work",
+    "expected": "HTTP 200 through historical membership authority",
+    "actual": "HTTP 200 through historical membership authority",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API072",
+    "feature": "Administrator can restore listing visibility",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API073",
+    "feature": "Archiving a team closes active intervals atomically",
+    "expected": "HTTP 204; histories retained and current intervals closed",
+    "actual": "HTTP 204; histories retained and current intervals closed",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API074",
+    "feature": "Unsafe academic role conversion is blocked",
+    "expected": "HTTP 409 preserving academic identity",
+    "actual": "HTTP 409 preserving academic identity",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API075",
+    "feature": "Restricting an account invalidates its current session",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API076",
+    "feature": "Database account status is rechecked on every authenticated request",
+    "expected": "HTTP 401 for the now-restricted session",
+    "actual": "HTTP 401 for the now-restricted session",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API077",
+    "feature": "Concurrent final-seat admission prevents overbooking",
+    "expected": "One acceptance (204), one conflict (409), exactly one current participant",
+    "actual": "One acceptance (204), one conflict (409), exactly one current participant",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API078",
+    "feature": "Rejected applicant receives a historical decision",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API079",
+    "feature": "Project termination closes active memberships and tasks",
+    "expected": "HTTP 204 with preserved academic history",
+    "actual": "HTTP 204 with preserved academic history",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API080",
+    "feature": "A terminal project cannot reopen",
+    "expected": "HTTP 409",
+    "actual": "HTTP 409",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API081",
+    "feature": "Additional administrators are created through the authenticated API",
+    "expected": "HTTP 201",
+    "actual": "HTTP 201",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API082",
+    "feature": "Compatible role change provisions the matching academic profile",
+    "expected": "HTTP 204 and an inherited-key StudentProfile",
+    "actual": "HTTP 204 and an inherited-key StudentProfile",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API083",
+    "feature": "Converted identity signs in with its updated authorized role",
+    "expected": "HTTP 200 with Student role from the database",
+    "actual": "HTTP 200 with Student role from the database",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API084",
+    "feature": "Administrator cannot deactivate its own session",
+    "expected": "HTTP 409",
+    "actual": "HTTP 409",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API085",
+    "feature": "User search returns real SQL rows",
+    "expected": "Matching synthetic user rows",
+    "actual": "Matching synthetic user rows",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API086",
+    "feature": "API error responses do not leak SQL exception details",
+    "expected": "Generic conflict details with trace identifiers",
+    "actual": "Generic conflict details with trace identifiers",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API087",
+    "feature": "A real password change verifies the old hash",
+    "expected": "HTTP 200, updated stored hash and cleared session",
+    "actual": "HTTP 200, updated stored hash and cleared session",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API088",
+    "feature": "A password change invalidates the prior session",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API089",
+    "feature": "Old password no longer authenticates",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API090",
+    "feature": "New password authenticates against SQL Server",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API091",
+    "feature": "Logout clears and revokes the current session",
+    "expected": "HTTP 204",
+    "actual": "HTTP 204",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API092",
+    "feature": "Logged-out requests are rejected",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API093",
+    "feature": "SQL-injection attempt did not remove any approved table",
+    "expected": "All 17 approved tables remain",
+    "actual": "All 17 approved tables remain",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API094",
+    "feature": "Invalid foreign-key write is rolled back",
+    "expected": "HTTP 409 without a partially created project",
+    "actual": "HTTP 409 without a partially created project",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  },
+  {
+    "id": "API095",
+    "feature": "Invalid request JSON/domain values are rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400",
+    "status": "PASS",
+    "mode": "HTTP requests against SQL Server"
+  }
+]

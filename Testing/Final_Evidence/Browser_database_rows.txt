@@ -1,0 +1,3 @@
+ProjectID=48; Title=Mapping groundwater resilience in the Nile Delta de1793; ApplicationStatus=Accepted; TeamName=Water Systems Group; MembershipID=47; TaskTitle=Validate monitoring stations; RevisionNumber=1; Score=NULL; Outcome=NULL
+ProjectID=48; Title=Mapping groundwater resilience in the Nile Delta de1793; ApplicationStatus=Accepted; TeamName=Water Systems Group; MembershipID=47; TaskTitle=Validate monitoring stations; RevisionNumber=2; Score=94.00; Outcome=Approved
+SQL file completed successfully: verify_persistence.sql

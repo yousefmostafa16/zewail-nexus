@@ -1,0 +1,1 @@
+PASS: Chromium signed in through the Vite dev proxy on 127.0.0.1:5173 and rendered SQL-backed administrator metrics.

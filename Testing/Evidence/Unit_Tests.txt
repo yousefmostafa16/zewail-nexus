@@ -1,0 +1,21 @@
+PASS: Draft may open
+PASS: Closed recruitment may reopen
+PASS: In-progress project may complete
+PASS: Terminal project cannot reopen
+PASS: Open project cannot jump directly to Completed
+PASS: Capacity must cover occupancy
+PASS: Valid capacity is accepted
+PASS: Password length is validated
+PASS: Skill values are trimmed and deduplicated
+PASS: Empty profile set is permitted
+PASS: Overlong skill values are rejected
+PASS: Non-HTTP artifact schemes are rejected
+PASS: HTTPS artifact URLs are accepted
+PASS: Default timestamps are rejected
+PASS: Terminal projects reject mutable research work
+PASS: Integer parameters retain integer type
+PASS: Null parameters become SQL NULL
+PASS: SQL-injection text stays a bound parameter value
+PASS: CGPA DTO rejects out-of-domain values
+PASS: Password hashes are salted and verifiable
+Executed 20 tests; failures=0.

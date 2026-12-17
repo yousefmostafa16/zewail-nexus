@@ -1,0 +1,359 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/me",
+    "role": "Authenticated, scoped by ownership",
+    "success": "204",
+    "body": "ProfileRequest"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/users",
+    "role": "Administrator",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/{id}",
+    "role": "Administrator",
+    "success": "204",
+    "body": "AdminUserRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/administrators",
+    "role": "Administrator",
+    "success": "201",
+    "body": "AdministratorRequest"
+  },
+  {
+    "method": "GET",
+    "path": "/api/applications",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/applications",
+    "role": "Student",
+    "success": "201",
+    "body": "ApplyRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/{id}/withdraw",
+    "role": "Student",
+    "success": "204",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/applications/{id}/decision",
+    "role": "Professor",
+    "success": "204",
+    "body": "DecisionRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "role": "Anonymous",
+    "success": "201",
+    "body": "RegisterRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "Anonymous",
+    "success": "200",
+    "body": "LoginRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "role": "Authenticated, scoped by ownership",
+    "success": "204",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/password",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "ChangePasswordRequest"
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalog/departments",
+    "role": "Public academic catalog for registration",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/catalog/departments",
+    "role": "Administrator",
+    "success": "201",
+    "body": "CatalogRequest"
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalog/areas",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/catalog/areas",
+    "role": "Administrator",
+    "success": "201",
+    "body": "CatalogRequest"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/catalog/departments/{id}",
+    "role": "Administrator",
+    "success": "204",
+    "body": "CatalogRequest"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/departments/{id}",
+    "role": "Administrator",
+    "success": "204",
+    "body": "None"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/catalog/areas/{id}",
+    "role": "Administrator",
+    "success": "204",
+    "body": "CatalogRequest"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/catalog/areas/{id}",
+    "role": "Administrator",
+    "success": "204",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/teams",
+    "role": "Professor",
+    "success": "201",
+    "body": "TeamRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/teams/{id}/archive",
+    "role": "Professor",
+    "success": "204",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/teams/{id}/memberships",
+    "role": "Professor",
+    "success": "201",
+    "body": "MembershipRequest"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/memberships/{id}",
+    "role": "Professor",
+    "success": "204",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/milestones",
+    "role": "Professor",
+    "success": "201",
+    "body": "MilestoneRequest"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/milestones/{id}",
+    "role": "Professor",
+    "success": "204",
+    "body": "MilestoneRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/milestones/{id}/complete",
+    "role": "Professor",
+    "success": "204",
+    "body": "None"
+  },
+  {
+    "method": "GET",
+    "path": "/api/health",
+    "role": "Anonymous",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "GET",
+    "path": "/api/health/database",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects",
+    "role": "Professor",
+    "success": "201",
+    "body": "ProjectRequest"
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/{id}",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/projects/{id}",
+    "role": "Professor",
+    "success": "204",
+    "body": "ProjectRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/status",
+    "role": "Professor",
+    "success": "204",
+    "body": "ProjectStatusRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/requirements",
+    "role": "Professor",
+    "success": "201",
+    "body": "RequirementRequest"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/projects/{id}/requirements/{requirementId}",
+    "role": "Professor",
+    "success": "204",
+    "body": "RequirementRequest"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/projects/{id}/requirements/{requirementId}",
+    "role": "Professor",
+    "success": "204",
+    "body": "None"
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects/{id}/workspace",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/summary",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/projects",
+    "role": "Professor / Administrator",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/evaluations",
+    "role": "Professor / Administrator",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/projects/{id}/visibility",
+    "role": "Administrator",
+    "success": "204",
+    "body": "VisibilityRequest"
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks/{id}",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tasks/{id}",
+    "role": "Professor",
+    "success": "204",
+    "body": "TaskRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/projects/{id}/tasks",
+    "role": "Professor",
+    "success": "201",
+    "body": "TaskRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/{id}/status",
+    "role": "Professor",
+    "success": "204",
+    "body": "TaskStatusRequest"
+  },
+  {
+    "method": "GET",
+    "path": "/api/tasks/{id}/submissions",
+    "role": "Authenticated, scoped by ownership",
+    "success": "200",
+    "body": "None"
+  },
+  {
+    "method": "POST",
+    "path": "/api/tasks/{id}/submissions",
+    "role": "Student",
+    "success": "201",
+    "body": "SubmissionRequest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/submissions/{id}/evaluation",
+    "role": "Professor",
+    "success": "201",
+    "body": "EvaluationRequest"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "file": "01_API_Liveness.png",
+    "title": "Running ASP.NET Core API",
+    "url": "/api/health",
+    "status": 200,
+    "source": "Actual browser screenshot of a live ASP.NET Core API HTTP response. Browser response text enlarged and pretty-printed for legibility; response data unchanged. No custom GUI or frontend."
+  },
+  {
+    "file": "02_SQL_Server_Connection.png",
+    "title": "Authenticated ADO.NET SQL Server connection",
+    "url": "/api/health/database",
+    "status": 200,
+    "source": "Actual browser screenshot of a live ASP.NET Core API HTTP response. Browser response text enlarged and pretty-printed for legibility; response data unchanged. No custom GUI or frontend."
+  },
+  {
+    "file": "03_OpenAPI_Contract.png",
+    "title": "Generated OpenAPI contract",
+    "url": "/openapi/v1.json",
+    "status": 200,
+    "source": "Actual browser screenshot of a live ASP.NET Core API HTTP response. Browser response text enlarged and pretty-printed for legibility; response data unchanged. No custom GUI or frontend."
+  },
+  {
+    "file": "04_Project_Query.png",
+    "title": "Database-backed research project query",
+    "url": "/api/projects?pageSize=1",
+    "status": 200,
+    "source": "Actual browser screenshot of a live ASP.NET Core API HTTP response. Browser response text enlarged and pretty-printed for legibility; response data unchanged. No custom GUI or frontend."
+  },
+  {
+    "file": "05_SQL_Statistics.png",
+    "title": "Institution-level SQL aggregate query",
+    "url": "/api/reports/summary",
+    "status": 200,
+    "source": "Actual browser screenshot of a live ASP.NET Core API HTTP response. Browser response text enlarged and pretty-printed for legibility; response data unchanged. No custom GUI or frontend."
+  },
+  {
+    "file": "06_Request_Validation.png",
+    "title": "Invalid pagination request returns validation errors",
+    "url": "/api/projects?page=0",
+    "status": 400,
+    "source": "Actual browser screenshot of a live ASP.NET Core API HTTP response. Browser response text enlarged and pretty-printed for legibility; response data unchanged. No custom GUI or frontend."
+  }
+]

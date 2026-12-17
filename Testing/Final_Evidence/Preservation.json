@@ -1,0 +1,10 @@
+{
+  "tables": 17,
+  "columns": 101,
+  "seedRows": 1024,
+  "matchedSqlConstants": 88,
+  "apiOperations": 51,
+  "approvedFunctions": 27,
+  "databaseFilesByteIdenticalToOriginal": 10,
+  "backupSha256": "9b03c245f1c7dfc7feb4f0896963aca15b8715354e80eaeff9702b5be9834eff"
+}

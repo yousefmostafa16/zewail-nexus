@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#082e42" />
+    <title>Zewail Nexus · Research workspace</title>
+    <link rel="icon" href="%BASE%seal.svg" />
+    <script>
+      /* GitHub Pages has no server rewrites: 404.html forwards deep links here
+         as ?p=<path>, and this restores the real path before React mounts. */
+      (function () {
+        var base = "%BASE%";
+        var match = /[?&]p=([^&]*)/.exec(location.search);
+        if (!match) return;
+        var rest = decodeURIComponent(match[1]);
+        var keep = location.search
+          .replace(/([?&])p=[^&]*/, "")
+          .replace(/^[?&]/, "");
+        history.replaceState(null, "", base + rest + (keep ? "?" + keep : "") + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>
