@@ -1,0 +1,9 @@
+.git
+**/bin
+**/obj
+**/node_modules
+client/dist-demo
+api/ZewailNexus.API/wwwroot
+screenshots
+*.zip
+*.bak

@@ -1,0 +1,38 @@
+USE ZewailNexus;
+GO
+SET NOCOUNT ON;
+DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS;
+IF EXISTS(SELECT 1 FROM sys.foreign_keys WHERE is_disabled=1 OR is_not_trusted=1) THROW 50200,'A foreign key is disabled or untrusted.',1;
+IF EXISTS(SELECT 1 FROM sys.check_constraints WHERE is_disabled=1 OR is_not_trusted=1) THROW 50201,'A CHECK constraint is disabled or untrusted.',1;
+IF EXISTS(SELECT 1 FROM dbo.UserAccount u WHERE (u.Role='Student' AND NOT EXISTS(SELECT 1 FROM dbo.StudentProfile s WHERE s.UserID=u.UserID)) OR (u.Role='Professor' AND NOT EXISTS(SELECT 1 FROM dbo.ProfessorProfile p WHERE p.UserID=u.UserID)) OR (u.Role<>'Student' AND EXISTS(SELECT 1 FROM dbo.StudentProfile s WHERE s.UserID=u.UserID)) OR (u.Role<>'Professor' AND EXISTS(SELECT 1 FROM dbo.ProfessorProfile p WHERE p.UserID=u.UserID))) THROW 50210,'Academic profile role and coverage',1;
+IF EXISTS(SELECT 1 FROM dbo.ResearchProject p WHERE p.ProjectStatus='Open' AND (p.Visibility<>'Visible' OR p.ApplicationDeadline IS NULL OR p.StartDate IS NULL OR NOT EXISTS(SELECT 1 FROM dbo.ProjectArea a WHERE a.ProjectID=p.ProjectID))) THROW 50211,'Open project publication',1;
+IF EXISTS(SELECT 1 FROM dbo.ResearchProject p WHERE p.PositionCapacity<(SELECT COUNT(*) FROM dbo.TeamMembership m JOIN dbo.ResearchTeam t ON t.TeamID=m.TeamID WHERE t.ProjectID=p.ProjectID AND m.LeftAt IS NULL)) THROW 50212,'Active occupancy exceeds capacity',1;
+IF EXISTS(SELECT 1 FROM dbo.ResearchApplication a WHERE a.ApplicationStatus='Accepted' AND NOT EXISTS(SELECT 1 FROM dbo.TeamMembership m JOIN dbo.ResearchTeam t ON t.TeamID=m.TeamID WHERE t.ProjectID=a.ProjectID AND m.StudentUserID=a.StudentUserID AND m.JoinedAt=a.ReviewedAt)) THROW 50213,'Accepted application missing initial placement',1;
+IF EXISTS(SELECT 1 FROM dbo.TeamMembership m JOIN dbo.ResearchTeam t ON t.TeamID=m.TeamID LEFT JOIN dbo.ResearchApplication a ON a.ProjectID=t.ProjectID AND a.StudentUserID=m.StudentUserID WHERE a.ApplicationStatus IS NULL OR a.ApplicationStatus<>'Accepted' OR m.JoinedAt<a.ReviewedAt) THROW 50214,'Membership without accepted candidacy',1;
+IF EXISTS(SELECT 1 FROM dbo.TeamMembership a JOIN dbo.ResearchTeam ta ON ta.TeamID=a.TeamID JOIN dbo.TeamMembership b ON b.StudentUserID=a.StudentUserID AND b.MembershipID>a.MembershipID JOIN dbo.ResearchTeam tb ON tb.TeamID=b.TeamID WHERE ta.ProjectID=tb.ProjectID AND a.JoinedAt<COALESCE(b.LeftAt,CONVERT(DATETIME2(3),'9999-12-31')) AND b.JoinedAt<COALESCE(a.LeftAt,CONVERT(DATETIME2(3),'9999-12-31'))) THROW 50215,'Overlapping student-project intervals',1;
+IF EXISTS(SELECT 1 FROM dbo.TeamMembership m JOIN dbo.ResearchTeam t ON t.TeamID=m.TeamID JOIN dbo.ResearchProject p ON p.ProjectID=t.ProjectID WHERE m.LeftAt IS NULL AND (t.TeamStatus='Archived' OR p.ProjectStatus IN ('Completed','Cancelled'))) THROW 50216,'Current membership in archived team or ended project',1;
+IF EXISTS(SELECT 1 FROM dbo.Task task JOIN dbo.ResearchTeam t ON t.TeamID=task.TeamID JOIN dbo.Milestone m ON m.MilestoneID=task.MilestoneID WHERE m.ProjectID<>t.ProjectID) THROW 50217,'Task milestone project mismatch',1;
+IF EXISTS(SELECT 1 FROM dbo.Task t JOIN dbo.TeamMembership m ON m.MembershipID=t.MembershipID WHERE t.AssignedAt<m.JoinedAt OR (m.LeftAt IS NOT NULL AND t.AssignedAt>=m.LeftAt)) THROW 50218,'Task assigned outside membership interval',1;
+IF EXISTS(SELECT 1 FROM dbo.TaskSubmission s JOIN dbo.Task t ON t.TaskID=s.TaskID JOIN dbo.TeamMembership m ON m.MembershipID=t.MembershipID WHERE s.SubmittedAt<t.AssignedAt OR (m.LeftAt IS NOT NULL AND s.SubmittedAt>=m.LeftAt)) THROW 50219,'Submission outside original assignment interval',1;
+IF EXISTS(SELECT TaskID FROM dbo.TaskSubmission GROUP BY TaskID HAVING MIN(RevisionNumber)<>1 OR MAX(RevisionNumber)<>COUNT(*)) THROW 50220,'Nonsequential submission revisions',1;
+IF EXISTS(SELECT 1 FROM dbo.ProjectEvaluation e JOIN dbo.TaskSubmission s ON s.SubmissionID=e.SubmissionID JOIN dbo.Task task ON task.TaskID=s.TaskID JOIN dbo.ResearchTeam t ON t.TeamID=task.TeamID JOIN dbo.ResearchProject p ON p.ProjectID=t.ProjectID WHERE e.ProfessorUserID<>p.SupervisorUserID OR e.EvaluatedAt<s.SubmittedAt) THROW 50221,'Invalid evaluation author or chronology',1;
+SELECT (SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('dbo')) AS TableCount,(SELECT COUNT(*) FROM sys.columns c JOIN sys.tables t ON t.object_id=c.object_id WHERE t.schema_id=SCHEMA_ID('dbo')) AS ColumnCount,(SELECT COUNT(*) FROM sys.foreign_keys) AS ForeignKeyCount,(SELECT COUNT(*) FROM sys.check_constraints) AS CheckCount;
+SELECT N'UserAccount' AS TableName,COUNT(*) AS ActualRows,80 AS InitialSeedRows FROM dbo.[UserAccount];
+SELECT N'Department' AS TableName,COUNT(*) AS ActualRows,6 AS InitialSeedRows FROM dbo.[Department];
+SELECT N'ResearchArea' AS TableName,COUNT(*) AS ActualRows,8 AS InitialSeedRows FROM dbo.[ResearchArea];
+SELECT N'StudentProfile' AS TableName,COUNT(*) AS ActualRows,40 AS InitialSeedRows FROM dbo.[StudentProfile];
+SELECT N'ProfessorProfile' AS TableName,COUNT(*) AS ActualRows,40 AS InitialSeedRows FROM dbo.[ProfessorProfile];
+SELECT N'StudentSkill' AS TableName,COUNT(*) AS ActualRows,120 AS InitialSeedRows FROM dbo.[StudentSkill];
+SELECT N'StudentResearchInterest' AS TableName,COUNT(*) AS ActualRows,80 AS InitialSeedRows FROM dbo.[StudentResearchInterest];
+SELECT N'ResearchProject' AS TableName,COUNT(*) AS ActualRows,40 AS InitialSeedRows FROM dbo.[ResearchProject];
+SELECT N'ProjectArea' AS TableName,COUNT(*) AS ActualRows,80 AS InitialSeedRows FROM dbo.[ProjectArea];
+SELECT N'ProjectRequirement' AS TableName,COUNT(*) AS ActualRows,120 AS InitialSeedRows FROM dbo.[ProjectRequirement];
+SELECT N'ResearchApplication' AS TableName,COUNT(*) AS ActualRows,120 AS InitialSeedRows FROM dbo.[ResearchApplication];
+SELECT N'ResearchTeam' AS TableName,COUNT(*) AS ActualRows,40 AS InitialSeedRows FROM dbo.[ResearchTeam];
+SELECT N'TeamMembership' AS TableName,COUNT(*) AS ActualRows,40 AS InitialSeedRows FROM dbo.[TeamMembership];
+SELECT N'Milestone' AS TableName,COUNT(*) AS ActualRows,40 AS InitialSeedRows FROM dbo.[Milestone];
+SELECT N'Task' AS TableName,COUNT(*) AS ActualRows,80 AS InitialSeedRows FROM dbo.[Task];
+SELECT N'TaskSubmission' AS TableName,COUNT(*) AS ActualRows,50 AS InitialSeedRows FROM dbo.[TaskSubmission];
+SELECT N'ProjectEvaluation' AS TableName,COUNT(*) AS ActualRows,40 AS InitialSeedRows FROM dbo.[ProjectEvaluation];
+SELECT N'Validation completed without detected violations.' AS Result;
+GO

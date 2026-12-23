@@ -1,0 +1,36 @@
+# .NET build output
+**/bin/
+**/obj/
+**/publish/
+publish-linux/
+*.user
+*.suo
+.vs/
+
+# Node toolchain and build output
+node_modules/
+client/dist/
+client/dist-demo/
+
+# SPA bundle built into the API
+api/ZewailNexus.API/wwwroot/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+secrets.json
+
+# Database artifacts
+*.bak
+*.mdf
+*.ldf
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
